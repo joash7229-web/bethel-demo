@@ -1,0 +1,3 @@
+tools/*.log
+tools/shot-*.png
+tools/.playwright/

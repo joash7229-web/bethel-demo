@@ -1,0 +1,369 @@
+{
+ "classes": [
+  {
+   "id": "cls_g3_1",
+   "grade": "3학년",
+   "code": "1반",
+   "name": "1반",
+   "teacher": "체험 부장님",
+   "teacherPhone": "010-0000-0101"
+  },
+  {
+   "id": "cls_g2_1",
+   "grade": "2학년",
+   "code": "1반",
+   "name": "1반",
+   "teacher": "김예시 선생님",
+   "teacherPhone": "010-0000-0102"
+  },
+  {
+   "id": "cls_fr_1",
+   "grade": "1학년",
+   "code": "1반",
+   "name": "1반",
+   "teacher": "이예시 선생님",
+   "teacherPhone": "010-0000-0103"
+  }
+ ],
+ "students": [
+  {
+   "id": "stu_001",
+   "name": "윤가온",
+   "grade": "3학년",
+   "team": "1반",
+   "gender": "여",
+   "level": "예시",
+   "birth": "",
+   "phone": "010-0000-0001",
+   "parentPhone": "",
+   "school": "",
+   "address": "",
+   "memo": "체험판 예시 학생",
+   "officerRoles": [],
+   "officerRole": "",
+   "officerTerm": "",
+   "officerNote": ""
+  },
+  {
+   "id": "stu_002",
+   "name": "배도윤",
+   "grade": "3학년",
+   "team": "1반",
+   "gender": "남",
+   "level": "예시",
+   "birth": "",
+   "phone": "010-0000-0002",
+   "parentPhone": "",
+   "school": "",
+   "address": "",
+   "memo": "체험판 예시 학생",
+   "officerRoles": [],
+   "officerRole": "",
+   "officerTerm": "",
+   "officerNote": ""
+  },
+  {
+   "id": "stu_003",
+   "name": "문채원",
+   "grade": "3학년",
+   "team": "1반",
+   "gender": "여",
+   "level": "예시",
+   "birth": "2009-12-20",
+   "phone": "010-0000-0003",
+   "parentPhone": "",
+   "school": "",
+   "address": "",
+   "memo": "체험판 예시 학생",
+   "officerRoles": [],
+   "officerRole": "",
+   "officerTerm": "",
+   "officerNote": ""
+  },
+  {
+   "id": "stu_004",
+   "name": "서한별",
+   "grade": "3학년",
+   "team": "1반",
+   "gender": "남",
+   "level": "예시",
+   "birth": "",
+   "phone": "010-0000-0004",
+   "parentPhone": "",
+   "school": "",
+   "address": "",
+   "memo": "체험판 예시 학생",
+   "officerRoles": [],
+   "officerRole": "",
+   "officerTerm": "",
+   "officerNote": ""
+  },
+  {
+   "id": "stu_005",
+   "name": "김하늘",
+   "grade": "2학년",
+   "team": "1반",
+   "gender": "여",
+   "level": "예시",
+   "birth": "",
+   "phone": "010-0000-0005",
+   "parentPhone": "",
+   "school": "",
+   "address": "",
+   "memo": "체험판 예시 학생",
+   "officerRoles": [],
+   "officerRole": "",
+   "officerTerm": "",
+   "officerNote": ""
+  },
+  {
+   "id": "stu_006",
+   "name": "이준서",
+   "grade": "2학년",
+   "team": "1반",
+   "gender": "남",
+   "level": "예시",
+   "birth": "",
+   "phone": "010-0000-0006",
+   "parentPhone": "",
+   "school": "",
+   "address": "",
+   "memo": "체험판 예시 학생",
+   "officerRoles": [],
+   "officerRole": "",
+   "officerTerm": "",
+   "officerNote": ""
+  },
+  {
+   "id": "stu_007",
+   "name": "박서연",
+   "grade": "2학년",
+   "team": "1반",
+   "gender": "여",
+   "level": "예시",
+   "birth": "",
+   "phone": "010-0000-0007",
+   "parentPhone": "",
+   "school": "",
+   "address": "",
+   "memo": "체험판 예시 학생",
+   "officerRoles": [],
+   "officerRole": "",
+   "officerTerm": "",
+   "officerNote": ""
+  },
+  {
+   "id": "stu_008",
+   "name": "정민준",
+   "grade": "2학년",
+   "team": "1반",
+   "gender": "남",
+   "level": "예시",
+   "birth": "2010-12-24",
+   "phone": "010-0000-0008",
+   "parentPhone": "",
+   "school": "",
+   "address": "",
+   "memo": "체험판 예시 학생",
+   "officerRoles": [],
+   "officerRole": "",
+   "officerTerm": "",
+   "officerNote": ""
+  },
+  {
+   "id": "stu_009",
+   "name": "최지우",
+   "grade": "1학년",
+   "team": "1반",
+   "gender": "여",
+   "level": "예시",
+   "birth": "",
+   "phone": "010-0000-0009",
+   "parentPhone": "",
+   "school": "",
+   "address": "",
+   "memo": "체험판 예시 학생",
+   "officerRoles": [],
+   "officerRole": "",
+   "officerTerm": "",
+   "officerNote": ""
+  },
+  {
+   "id": "stu_010",
+   "name": "한예린",
+   "grade": "1학년",
+   "team": "1반",
+   "gender": "여",
+   "level": "예시",
+   "birth": "",
+   "phone": "010-0000-0010",
+   "parentPhone": "",
+   "school": "",
+   "address": "",
+   "memo": "체험판 예시 학생",
+   "officerRoles": [],
+   "officerRole": "",
+   "officerTerm": "",
+   "officerNote": ""
+  },
+  {
+   "id": "stu_011",
+   "name": "송도현",
+   "grade": "1학년",
+   "team": "1반",
+   "gender": "남",
+   "level": "예시",
+   "birth": "",
+   "phone": "010-0000-0011",
+   "parentPhone": "",
+   "school": "",
+   "address": "",
+   "memo": "체험판 예시 학생",
+   "officerRoles": [],
+   "officerRole": "",
+   "officerTerm": "",
+   "officerNote": ""
+  },
+  {
+   "id": "stu_012",
+   "name": "임수아",
+   "grade": "1학년",
+   "team": "1반",
+   "gender": "여",
+   "level": "예시",
+   "birth": "",
+   "phone": "010-0000-0012",
+   "parentPhone": "",
+   "school": "",
+   "address": "",
+   "memo": "체험판 예시 학생",
+   "officerRoles": [],
+   "officerRole": "",
+   "officerTerm": "",
+   "officerNote": ""
+  }
+ ],
+ "attendance": {},
+ "visitations": [],
+ "teacherVisitations": [],
+ "events": [
+  {
+   "id": "evt_demo_1",
+   "date": "2026-12-20",
+   "time": "09:30 ~ 11:30",
+   "category": "예배/집회",
+   "target": "전체",
+   "title": "체험용 예시 행사 — 주일 예배 및 반별 모임",
+   "location": "체험 예배실",
+   "manager": "체험 부장님",
+   "desc": "체험판에서 행사 등록·완료 체크·참석 확인(RSVP)을 눌러 보실 수 있는 예시 행사입니다.",
+   "done": false
+  }
+ ],
+ "announcements": [
+  {
+   "id": "not_demo_1",
+   "category": "필독/긴급",
+   "target": "전체",
+   "author": "체험판",
+   "date": "2026-12-17",
+   "title": "[체험판 안내] 여기서 누른 것은 실제 고등부 자료에 들어가지 않습니다",
+   "content": "이 화면은 다른 부서 부장님들과 기능을 함께 시험해 보는 체험·테스트판입니다.\n· 학생·교사 이름과 번호는 모두 가상의 예시입니다. (010-0000-0000)\n· 여기서 등록·수정·삭제한 내용은 실제 고등부 자료와 완전히 분리되어 있습니다.\n· 체험용 비밀번호는 1004 입니다. 마음껏 눌러 보세요.",
+   "pinned": true,
+   "checked": false
+  }
+ ],
+ "teachers": [
+  {
+   "id": "tch_demo_1",
+   "name": "체험 부장님",
+   "roles": [
+    "부장"
+   ],
+   "role": "부장",
+   "classId": "cls_g3_1",
+   "phone": "010-0000-0101",
+   "birth": "1980-01-15",
+   "memo": "체험판 예시 부장"
+  },
+  {
+   "id": "tch_demo_2",
+   "name": "김예시 선생님",
+   "roles": [
+    "담임교사"
+   ],
+   "role": "담임교사",
+   "classId": "cls_g2_1",
+   "phone": "010-0000-0102",
+   "birth": "",
+   "memo": "체험판 예시 교사"
+  },
+  {
+   "id": "tch_demo_3",
+   "name": "이예시 선생님",
+   "roles": [
+    "담임교사"
+   ],
+   "role": "담임교사",
+   "classId": "cls_fr_1",
+   "phone": "010-0000-0103",
+   "birth": "",
+   "memo": "체험판 예시 교사"
+  },
+  {
+   "id": "tch_demo_4",
+   "name": "박예시 선생님",
+   "roles": [
+    "담임교사"
+   ],
+   "role": "담임교사",
+   "classId": "",
+   "phone": "010-0000-0104",
+   "birth": "",
+   "memo": "체험판 예시 교사(반 미지정)"
+  }
+ ],
+ "teacherAttendance": {},
+ "meetings": [],
+ "offerings": [],
+ "evangelism": [],
+ "bulletins": [],
+ "ledger": [
+  {
+   "id": "led_demo_1",
+   "date": "2026-12-01",
+   "kind": "예산청구",
+   "category": "부서지원금",
+   "title": "체험용 예산 청구 (예시)",
+   "amount": 200000,
+   "owner": "체험 부장님",
+   "memo": "체험판 예시 자료입니다.",
+   "createdAt": 1796000000000
+  },
+  {
+   "id": "led_demo_2",
+   "date": "2026-12-14",
+   "kind": "지출",
+   "category": "간식·식비",
+   "title": "체험용 간식 구매 (예시)",
+   "amount": 45000,
+   "owner": "김예시 선생님",
+   "memo": "",
+   "createdAt": 1797200000000
+  }
+ ],
+ "duty": [],
+ "budgets": {
+  "2026": 1000000
+ },
+ "budgetPlans": {},
+ "carryovers": {},
+ "reportNotes": {},
+ "lastTeacherName": "",
+ "security": {
+  "lock": true,
+  "pin": "1004",
+  "miniAppLock": false,
+  "pinChangedAt": 0
+ }
+}
