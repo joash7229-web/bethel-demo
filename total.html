@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
+<meta name="theme-color" content="#1b2742" />
+<title>⛪ 벧엘교회 교회학교 전체 현황</title>
+<!--
+  ⛪ 벧엘교회 교회학교 전체 현황 (시안)
+  ─────────────────────────────────────────────
+  · 부서 앱들이 Firebase 에 쌓는 자료를 **읽기만** 해서 숫자로 합산한다.
+    (GET · EventSource 만 쓴다. 이 화면은 서버에 아무것도 쓰지 않는다.)
+  · 학생·교사 이름·전화번호는 화면에 절대 내보내지 않고 인원·출석·헌금·예산 숫자만 보여 준다.
+  · 새 부서(초등부·중등부 등)를 붙일 때는 아래 DEPARTMENTS 배열에 한 줄만 더하면 된다.
+  · tools/rebuild-demo.py 는 index.html·rsvp.html·card.html 만 다시 만든다.
+    이 파일(total.html)은 그대로 두어야 한다. 지우거나 덮어쓰지 말 것.
+-->
+<style>
+  :root{
+    --bg:#f4f1e9; --surface:#fffdf9; --surface-2:#f8f5ee; --surface-3:#efeade;
+    --line:#e7e0d2; --line-2:#d5cbb8;
+    --text:#20293a; --strong:#1b2742; --muted:#5f6b7d; --faint:#93a0b3;
+    --head-bg:#1b2742; --head-fg:#fff; --head-muted:#b9c3d6;
+    --brass:#a3782e; --brass-2:#b98a35; --brass-bg:#f6eeda;
+    --green:#2c7355; --amber:#a3771c; --red:#b13a30; --sky:#2a6482; --violet:#5b4a86;
+    --shadow:0 1px 2px rgba(27,39,66,.05),0 10px 26px -20px rgba(27,39,66,.5);
+    --r:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101319; --surface:#1a1e26; --surface-2:#21262f; --surface-3:#2a303a;
+      --line:#2c323d; --line-2:#3b434f;
+      --text:#e8e7e2; --strong:#f2f1ec; --muted:#a2a9b6; --faint:#78808d;
+      --head-bg:#0b0e13; --head-fg:#f4f2ec; --head-muted:#98a2b3;
+      --brass:#d3a75c; --brass-2:#e0b76a; --brass-bg:#2c2519;
+      --green:#6fc79b; --amber:#e0b25c; --red:#ef8b80; --sky:#7cc0de; --violet:#b3a4e0;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 26px -20px rgba(0,0,0,.9);
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{margin:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:14px; line-height:1.5; -webkit-text-size-adjust:100%;
+    word-break:keep-all; overflow-wrap:anywhere;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  button{font-family:inherit}
+  .wrap{max-width:560px;margin:0 auto;padding:10px 12px 26px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:13px 13px 14px}
+
+  /* ------------------------------ 잠금 화면 ------------------------------ */
+  .lock{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px 16px}
+  .lock-card{width:100%;max-width:340px;background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:24px 20px 20px;text-align:center}
+  .lock-emblem{font-size:38px;line-height:1}
+  .lock-title{margin:10px 0 6px;font-size:20px;font-weight:900;color:var(--strong);letter-spacing:-.5px;line-height:1.35}
+  .lock-sub{margin:0 0 18px;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.55}
+  .lock-label{display:block;text-align:left;font-size:11.5px;font-weight:800;color:var(--muted);margin:0 0 5px 2px}
+  .lock-input{width:100%;height:52px;border:1.5px solid var(--line-2);border-radius:12px;background:var(--surface-2);
+    color:var(--strong);font-size:24px;font-weight:800;letter-spacing:10px;text-align:center;
+    font-variant-numeric:tabular-nums;padding:0 10px}
+  .lock-input:focus{outline:none;border-color:var(--brass-2);background:var(--surface)}
+  .lock-input::placeholder{letter-spacing:1px;font-size:15px;font-weight:700;color:var(--faint)}
+  .lock-error{min-height:17px;margin:7px 0 0;font-size:12px;font-weight:800;color:var(--red)}
+  .lock-btn{width:100%;height:48px;margin-top:8px;border:0;border-radius:12px;background:var(--head-bg);
+    color:var(--head-fg);font-size:15px;font-weight:900;cursor:pointer}
+  .lock-btn:active{transform:scale(.99)}
+  .lock-hint{margin:14px 0 0;font-size:11.5px;color:var(--faint);font-weight:700;line-height:1.5}
+  .lock-hint b{color:var(--brass);font-size:13px}
+  .shake{animation:shake .3s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+  /* ------------------------------ 머리말 ------------------------------ */
+  .mast{background:var(--head-bg);color:var(--head-fg);border-radius:var(--r);padding:13px 14px 12px;
+    display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+  .mast-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .mast-kicker{margin:0 0 2px;font-size:10.5px;font-weight:800;letter-spacing:.4px;color:var(--brass-2)}
+  .mast-title{margin:0;font-size:clamp(15.5px,4.7vw,21px);font-weight:900;letter-spacing:-.5px;line-height:1.32}
+  .mast-sub{margin:0;font-size:11.5px;font-weight:600;color:var(--head-muted);line-height:1.45}
+  .sync{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;
+    padding:5px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.1);
+    color:#dbe3f0;white-space:nowrap;line-height:1.2}
+  .sync.live{background:rgba(72,187,128,.2);border-color:rgba(110,214,160,.55);color:#c7f2da}
+  .sync.off{background:rgba(226,158,60,.22);border-color:rgba(240,183,101,.6);color:#ffe0b0}
+
+  .warn{margin-top:9px;background:var(--brass-bg);border:1px solid rgba(185,138,53,.4);color:#6b4a00;
+    border-radius:10px;padding:8px 10px;font-size:11.5px;font-weight:800;line-height:1.45}
+  @media (prefers-color-scheme: dark){ .warn{color:#f0d9a8} }
+
+  /* ------------------------------ 기준 주일 ------------------------------ */
+  .week{margin-top:10px}
+  .week-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .week-label{font-size:11.5px;font-weight:900;color:var(--muted);letter-spacing:-.2px}
+  .week-chip{font-size:10.5px;font-weight:900;color:var(--brass);background:var(--brass-bg);
+    border:1px solid rgba(185,138,53,.35);border-radius:999px;padding:3px 8px;white-space:nowrap}
+  .week-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:7px}
+  .btn-nav{height:44px;padding:0 9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--strong);
+    border-radius:11px;font-size:12px;font-weight:900;white-space:nowrap;cursor:pointer;letter-spacing:-.3px}
+  .btn-nav:active{background:var(--surface-3)}
+  .week-date{text-align:center;min-width:0}
+  .week-date b{display:block;font-size:17px;font-weight:900;color:var(--strong);letter-spacing:-.4px;
+    font-variant-numeric:tabular-nums}
+  .week-date small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+  .week-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+  .week-hint{margin:8px 0 0;font-size:11px;font-weight:800;color:var(--amber);line-height:1.45}
+  .btn-ghost{height:38px;border:1px dashed var(--line-2);background:transparent;color:var(--muted);
+    border-radius:10px;font-size:12px;font-weight:800;cursor:pointer}
+  .btn-ghost:active{background:var(--surface-2)}
+  .btn-ghost:disabled{opacity:.5}
+
+  /* ------------------------------ 전체 합계 ------------------------------ */
+  .hero{margin-top:10px;border-radius:16px;padding:14px 14px 13px;color:#fff;
+    background:linear-gradient(160deg,#243358 0%,#1b2742 55%,#16203a 100%);
+    border:1px solid rgba(185,138,53,.35);box-shadow:0 14px 30px -22px rgba(15,22,38,.9)}
+  .hero-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .hero-head h2{margin:0;font-size:12.5px;font-weight:900;letter-spacing:.2px;color:#e9d6a8}
+  .hero-head span{font-size:10.5px;font-weight:800;color:#b9c3d6}
+  .hero-main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+  .hm b{display:block;font-size:clamp(24px,7.4vw,32px);font-weight:900;line-height:1.15;
+    font-variant-numeric:tabular-nums;letter-spacing:-1px}
+  .hm small{display:block;margin-top:2px;font-size:10.5px;font-weight:800;color:#b9c3d6}
+  .hm.rate b{color:#f2ce86}
+  .bar{height:8px;border-radius:999px;background:var(--surface-3);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--green);transition:width .35s ease}
+  .bar-hero{height:9px;margin:11px 0 12px;background:rgba(255,255,255,.16)}
+  .bar-hero i{background:linear-gradient(90deg,#7fd0a5,#f2ce86)}
+  .hero-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hero-mini > div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);
+    border-radius:11px;padding:8px 9px;min-width:0}
+  .hero-mini span{display:block;font-size:10.5px;font-weight:800;color:#c3ccdd;line-height:1.3}
+  .hero-mini b{display:block;margin-top:2px;font-size:15.5px;font-weight:900;letter-spacing:-.4px;
+    font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero-mini small{display:block;margin-top:1px;font-size:10px;font-weight:700;color:#9fb0c9;line-height:1.35}
+  .hero-budget{margin-top:10px}
+  .bar-budget{height:7px;background:rgba(255,255,255,.16)}
+  .bar-budget i{background:linear-gradient(90deg,#f2ce86,#e0a94f)}
+  .hero-budget p{margin:5px 0 0;font-size:10px;font-weight:700;color:#9fb0c9;text-align:right}
+
+  /* ------------------------------ 부서별 카드 ------------------------------ */
+  .dept-list{margin-top:10px;display:flex;flex-direction:column;gap:9px}
+  .dept{padding:12px 13px 12px}
+  .dept-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .dept-head h3{margin:0;font-size:15px;font-weight:900;color:var(--strong);letter-spacing:-.4px;line-height:1.3}
+  .dept-tag{flex:0 0 auto;font-size:10px;font-weight:900;color:var(--violet);background:rgba(91,74,134,.12);
+    border-radius:999px;padding:2px 7px;white-space:nowrap}
+  .dept-rate{flex:0 0 auto;font-size:17px;font-weight:900;color:var(--brass);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .dept-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:9px 0 8px;text-align:center}
+  .ds{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:6px 2px;min-width:0}
+  .ds b{display:block;font-size:15.5px;font-weight:900;color:var(--strong);font-variant-numeric:tabular-nums;
+    line-height:1.25;white-space:nowrap}
+  .ds small{display:block;font-size:10px;font-weight:800;color:var(--muted)}
+  .ds.worship b{color:var(--violet)}
+  .ds.absent b{color:var(--red)}
+  .dept-money{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+  .dept-money > div{min-width:0}
+  .dept-money small{display:block;font-size:10.5px;font-weight:800;color:var(--muted)}
+  .dept-money b{display:block;font-size:14px;font-weight:900;color:var(--strong);letter-spacing:-.4px;
+    font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dept-open{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:10px;height:42px;
+    border-radius:11px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--strong);
+    font-size:13px;font-weight:900;text-decoration:none;letter-spacing:-.2px}
+  .dept-open:active{background:var(--surface-3)}
+  .dept-warn{margin:8px 0 0;font-size:11px;font-weight:800;color:var(--amber);line-height:1.45}
+
+  /* ------------------------------ 안내 ------------------------------ */
+  .foot{margin-top:12px}
+  .foot-note{margin:0 0 8px;background:var(--brass-bg);border:1px dashed rgba(185,138,53,.45);color:#6b4a00;
+    border-radius:11px;padding:9px 11px;font-size:11.5px;font-weight:800;line-height:1.5}
+  @media (prefers-color-scheme: dark){ .foot-note{color:#f0d9a8} }
+  .foot-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .foot-row span{font-size:10.5px;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums}
+  .link-btn{border:0;background:transparent;color:var(--faint);font-size:10.5px;font-weight:800;
+    text-decoration:underline;cursor:pointer;padding:2px 0}
+  .foot-fine{margin:8px 0 0;font-size:10px;font-weight:700;color:var(--faint);line-height:1.5;text-align:center}
+
+  /* 예시 수치 띠지 */
+  .exam-bar{position:sticky;top:0;z-index:30;background:#8a5a12;color:#fff7e4;font-size:11.5px;font-weight:900;
+    text-align:center;padding:7px 10px;line-height:1.4;border-bottom:1px solid rgba(0,0,0,.2)}
+  .exam-bar button{margin-left:6px;border:1px solid rgba(255,255,255,.5);background:transparent;color:inherit;
+    font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 8px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- ============================ 잠금 화면 ============================ -->
+<div class="lock" id="lock">
+  <form class="lock-card" id="lock-form" autocomplete="off">
+    <div class="lock-emblem" aria-hidden="true">⛪</div>
+    <h1 class="lock-title">벧엘교회 교회학교<br />전체 현황</h1>
+    <p class="lock-sub">부서별 출석·헌금·예산을 한눈에 보는 화면입니다.<br />숫자만 보이고 개인 이름은 나오지 않습니다.</p>
+    <label class="lock-label" for="pin">비밀번호</label>
+    <input class="lock-input" id="pin" type="tel" inputmode="numeric" maxlength="4" placeholder="4자리"
+           autocomplete="off" aria-describedby="pin-error" />
+    <p class="lock-error" id="pin-error" role="alert"></p>
+    <button class="lock-btn" id="pin-btn" type="submit">들어가기</button>
+    <p class="lock-hint">시안용 비밀번호 <b>1004</b> · 부서 앱과 같은 번호</p>
+  </form>
+</div>
+
+<!-- ============================ 예시 수치 띠지 ============================ -->
+<div class="exam-bar" id="exam-bar" hidden>
+  🧪 예시 수치입니다 · 실제 부서 자료가 아닙니다
+  <button type="button" id="exam-off">끄기</button>
+</div>
+
+<!-- ============================ 현황판 ============================ -->
+<main class="wrap" id="board" hidden>
+
+  <header class="mast">
+    <div class="mast-top">
+      <div>
+        <p class="mast-kicker">벧엘교회 교회학교</p>
+        <h1 class="mast-title">⛪ 벧엘교회 교회학교 전체 현황</h1>
+      </div>
+      <div class="sync" id="sync-pill" role="status" aria-live="polite">⚪ 연결 중</div>
+    </div>
+    <p class="mast-sub">부서 앱이 기록한 주일 자료를 실시간으로 모아 숫자만 보여 줍니다.</p>
+  </header>
+
+  <div class="warn" id="net-warn" hidden>⚠️ 서버에 연결하지 못했습니다 · 마지막으로 받은 값으로 보여 줍니다</div>
+
+  <!-- 기준 주일 -->
+  <section class="card week" aria-label="기준 주일 선택">
+    <div class="week-head">
+      <span class="week-label">기준 주일</span>
+      <span class="week-chip" id="week-chip">가장 최근 기록 주일</span>
+    </div>
+    <div class="week-row">
+      <button type="button" class="btn-nav" id="prev-week" aria-label="이전 주">◀ 이전 주</button>
+      <div class="week-date">
+        <b id="week-date-main">—</b>
+        <small id="week-date-sub">—</small>
+      </div>
+      <button type="button" class="btn-nav" id="next-week" aria-label="다음 주">다음 주 ▶</button>
+    </div>
+    <div class="week-acts">
+      <button type="button" class="btn-ghost" id="jump-latest">최근 기록 주일로</button>
+      <button type="button" class="btn-ghost" id="refresh">🔄 새로고침</button>
+    </div>
+    <p class="week-hint" id="week-hint" hidden>이 주일은 아직 기록이 없습니다 · 부서 앱에서 출석을 체크하면 바로 나타납니다</p>
+  </section>
+
+  <!-- 전체 합계 -->
+  <section class="hero" aria-label="전체 합계">
+    <div class="hero-head">
+      <h2>전체 합계</h2>
+      <span id="t-depts">부서 —</span>
+    </div>
+    <div class="hero-main">
+      <div class="hm"><b id="t-total">0</b><small>전체 재적</small></div>
+      <div class="hm"><b id="t-att">0</b><small id="t-att-label">이번 주 출석</small></div>
+      <div class="hm rate"><b id="t-rate">0.0%</b><small>출석률</small></div>
+    </div>
+    <div class="bar bar-hero"><i id="t-bar"></i></div>
+    <div class="hero-mini">
+      <div>
+        <span id="t-offer-label">이번 주 헌금</span>
+        <b id="t-offer">0명</b>
+        <small id="t-offer-sub">기록 없음</small>
+      </div>
+      <div>
+        <span id="t-budget-label">올해 예산 합계</span>
+        <b id="t-budget">0원</b>
+        <small id="t-budget-sub">집행률 0.0%</small>
+      </div>
+    </div>
+    <div class="hero-budget">
+      <div class="bar bar-budget"><i id="t-budget-bar"></i></div>
+      <p id="t-budget-note">청구 0원 / 예산 0원</p>
+    </div>
+  </section>
+
+  <!-- 부서별 카드 -->
+  <div class="dept-list" id="dept-list"></div>
+
+  <!-- 안내 -->
+  <div class="foot">
+    <p class="foot-note">다른 부서(초등부·중등부 등)가 연결되면 이곳에 자동으로 함께 합산됩니다.</p>
+    <div class="foot-row">
+      <span id="updated">마지막 갱신 —</span>
+      <button type="button" class="link-btn" id="exam-toggle">🧪 예시 수치로 보기</button>
+    </div>
+    <p class="foot-fine">개인 이름·연락처는 표시하지 않고 인원·금액 숫자만 집계합니다 · 벧엘교회 교회학교</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =====================================================================
+     설정
+     ===================================================================== */
+  var DB = 'https://bethel-highschool-default-rtdb.firebaseio.com';
+  var PIN = '1004';                       /* 부서 앱·체험판과 같은 시안용 비밀번호 */
+  var PASS_KEY = 'bethel_total_pass_v1';  /* 이 탭에서 한 번 풀면 다시 묻지 않는다(sessionStorage) */
+  var EXAM_KEY = 'bethel_total_exam_v1';
+  var POLL_MS = 120000;                   /* 실시간 연결이 막힌 곳을 위한 확인 주기(2분) */
+
+  /* 📚 연결할 부서 — 새 부서(초등부·중등부 등)는 여기에 한 줄만 더하면 됩니다.
+       path : 그 부서 앱이 쓰는 Firebase 저장 자리
+       name : 서버에 deptName 이 아직 없을 때 보여 줄 이름
+       app  : 그 부서 앱 주소 (카드 아래 [앱 열기]) */
+  var DEPARTMENTS = [
+    { key: 'hs',   path: '/bethel_state',      name: '벧엘교회 고등부',
+      app: 'https://joash7229-web.github.io/bethel-highschool/' },
+    { key: 'demo', path: '/bethel_demo_state', name: '벧엘교회 부서 체험판',
+      app: 'https://joash7229-web.github.io/bethel-demo/', tag: '🧪 시험용', appLabel: '체험판' }
+  ];
+
+  var FIELDS = ['deptName', 'students', 'attendance', 'offerings', 'ledger', 'budgets', 'carryovers'];
+
+  /* =====================================================================
+     상태
+     ===================================================================== */
+  var depts = DEPARTMENTS.map(function (cfg) {
+    return { cfg: cfg, data: blankData(), ok: false, error: '', es: null, timer: null };
+  });
+  var viewSunday = '';      /* 지금 보고 있는 주일 YYYY-MM-DD */
+  var latestSunday = '';    /* 가장 최근 기록 주일 */
+  var hasRecords = false;   /* 어느 부서든 기록이 있는 주일이 있는가 */
+  var exam = false;         /* 예시 수치 미리보기 */
+  var loading = false;
+  var lastUpdated = null;
+
+  function blankData() {
+    return { deptName: '', students: [], attendance: {}, offerings: [], ledger: [], budgets: {}, carryovers: {} };
+  }
+
+  /* =====================================================================
+     작은 도구
+     ===================================================================== */
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function toDate(s) { return new Date(String(s) + 'T00:00:00'); }
+  function dateStr(dt) { return dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate()); }
+  function isSunday(s) { return /^\d{4}-\d{2}-\d{2}$/.test(String(s)) && toDate(s).getDay() === 0; }
+  function currentSunday() {
+    var dt = new Date();
+    dt.setDate(dt.getDate() - dt.getDay());
+    return dateStr(dt);
+  }
+  function shiftWeek(s, weeks) {
+    var dt = toDate(s);
+    dt.setDate(dt.getDate() + weeks * 7);
+    return dateStr(dt);
+  }
+  function dayLabel(s) {
+    if (!s) return '';
+    var dt = toDate(s);
+    return (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일';
+  }
+  function num(n) { var v = Number(n); return isFinite(v) ? v : 0; }
+  function comma(n) { return num(n).toLocaleString('ko-KR'); }
+  function won(n) { return comma(n) + '원'; }
+  /* 남은 예산이 모자라면 − 로 보여 준다(부서 앱과 같은 표기) */
+  function wonSigned(n) { var v = num(n); return (v < 0 ? '−' : '') + comma(Math.abs(v)) + '원'; }
+  function rate1(part, whole) {
+    if (!whole) return 0;
+    return Math.round((part / whole) * 1000) / 10;
+  }
+  function pct(v) { return (Math.round(v * 10) / 10).toFixed(1) + '%'; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function $(id) { return document.getElementById(id); }
+  function setText(id, text) { var el = $(id); if (el) el.textContent = text; }
+  function setBar(id, percent) {
+    var el = $(id);
+    if (el) el.style.width = Math.max(0, Math.min(100, num(percent))) + '%';
+  }
+  function rateColor(rate, hasData) {
+    if (hasData === false) return 'var(--faint)';   /* 기록이 없는 주일은 빨간색으로 놀라게 하지 않는다 */
+    if (rate >= 75) return 'var(--green)';
+    if (rate >= 50) return 'var(--amber)';
+    return 'var(--red)';
+  }
+  function timeLabel(ts) {
+    try {
+      return new Date(ts).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return ''; }
+  }
+
+  /* =====================================================================
+     서버 읽기 (읽기 전용)
+     ===================================================================== */
+  function fetchJson(path) {
+    return fetch(DB + path + '.json', { method: 'GET', cache: 'no-store', credentials: 'omit', mode: 'cors' })
+      .then(function (res) {
+        if (!res.ok) { var err = new Error('HTTP ' + res.status); err.status = res.status; throw err; }
+        return res.text();
+      })
+      .then(function (text) {
+        if (!text) return null;
+        try { return JSON.parse(text); } catch (e) { return null; }
+      });
+  }
+
+  function toArray(value) {
+    if (Array.isArray(value)) return value.filter(Boolean);
+    if (value && typeof value === 'object') {
+      return Object.keys(value).sort(function (a, b) {
+        var na = parseInt(a, 10), nb = parseInt(b, 10);
+        if (isFinite(na) && isFinite(nb) && na !== nb) return na - nb;
+        return a < b ? -1 : a > b ? 1 : 0;
+      }).map(function (k) { return value[k]; }).filter(Boolean);
+    }
+    return [];
+  }
+  function toObject(value) { return (value && typeof value === 'object' && !Array.isArray(value)) ? value : {}; }
+
+  function normalizeField(field, value) {
+    if (field === 'deptName') return typeof value === 'string' ? value : '';
+    if (field === 'students' || field === 'offerings' || field === 'ledger') return toArray(value);
+    if (field === 'attendance' || field === 'budgets' || field === 'carryovers') return toObject(value);
+    return value;
+  }
+
+  /* 한 부서 자료를 차례로 받아 온다(요청을 한꺼번에 몰아 보내지 않는다) */
+  function loadDept(d) {
+    var failed = 0;
+    return FIELDS.reduce(function (chain, field) {
+      return chain.then(function () {
+        return fetchJson(d.cfg.path + '/' + field).then(function (value) {
+          d.data[field] = normalizeField(field, value);
+        }, function () { failed += 1; });
+      });
+    }, Promise.resolve()).then(function () {
+      d.ok = failed < FIELDS.length;
+      d.error = d.ok ? '' : '자료를 받지 못했습니다';
+      return d;
+    });
+  }
+
+  function loadAll() {
+    if (loading) return Promise.resolve();
+    loading = true;
+    renderSync();
+    return Promise.all(depts.map(loadDept)).then(function () {
+      loading = false;
+      var anyOk = depts.some(function (d) { return d.ok; });
+      $('net-warn').hidden = anyOk;
+      recompute();
+      lastUpdated = Date.now();
+      render();
+      renderSync();
+    });
+  }
+
+  /* =====================================================================
+     집계 — 숫자만 만든다
+     ===================================================================== */
+  function normStatus(st) {
+    var s = String(st == null ? '' : st).trim();
+    return s === '지각' ? '출석' : s;   /* 예전 기록의 '지각'은 출석으로 읽는다 */
+  }
+
+  function dayStats(d, sunday) {
+    var students = d.data.students || [];
+    var total = students.length;
+    var ids = {};
+    students.forEach(function (s) { if (s && s.id) ids[String(s.id)] = 1; });
+
+    var day = (d.data.attendance || {})[sunday] || {};
+    var present = 0, worship = 0, absent = 0, recorded = 0;
+    Object.keys(day).forEach(function (id) {
+      if (!ids[String(id)]) return;                 /* 명단에 없는 옛 기록은 세지 않는다 */
+      var st = normStatus(day[id] && day[id].status);
+      if (!st) return;
+      recorded += 1;
+      if (st === '출석') present += 1;
+      else if (st === '본당예배') worship += 1;
+      else if (st === '결석') absent += 1;
+    });
+
+    var attended = present + worship;
+    return {
+      total: total, present: present, worship: worship, absent: absent,
+      attended: attended, unchecked: Math.max(0, total - attended - absent),
+      rate: rate1(attended, total), recorded: recorded
+    };
+  }
+
+  /* 헌금 — 부서 앱은 이름 명단으로 기록한다(금액 칸이 없음).
+     금액이 들어 있는 기록이 있으면 금액을, 없으면 참여 인원을 보여 준다. */
+  function offeringStats(d, sunday) {
+    var list = (d.data.offerings || []).filter(function (o) { return o && o.date === sunday; });
+    var seen = {}, people = 0, amount = 0;
+    list.forEach(function (o) {
+      var key = o.studentId ? 'id:' + o.studentId : 'name:' + String(o.name || '').trim();
+      if (!seen[key]) { seen[key] = 1; people += 1; }
+      amount += num(o.amount);
+    });
+    return { people: people, amount: amount, records: list.length };
+  }
+
+  /* 예산 — 그 부서에 예산이 잡힌 가장 최근 해를 기준으로 센다(부서 앱과 같은 기준) */
+  function budgetStats(d, sunday) {
+    var budgets = d.data.budgets || {};
+    var years = Object.keys(budgets).filter(function (y) { return num(budgets[y]) > 0; }).sort();
+    var year = years.length ? years[years.length - 1] : String(sunday || '').slice(0, 4);
+    var budget = num(budgets[year]);
+    var claim = 0, expense = 0, other = 0;
+    (d.data.ledger || []).forEach(function (r) {
+      if (!r || String(r.date || '').slice(0, 4) !== year) return;
+      var amt = num(r.amount);
+      if (r.kind === '지출') expense += amt;
+      else if (r.kind === '예산청구') claim += amt;
+      else other += amt;
+    });
+    return {
+      year: year, budget: budget, claim: claim, expense: expense, other: other,
+      remain: budget - claim, rate: rate1(claim, budget), hasBudget: budget > 0
+    };
+  }
+
+  /* 예시 수치 — 시안 모양을 보여 주기 위한 값(실제 자료 아님) */
+  function sampleMetrics(m) {
+    var total = m.day.total;
+    var present = Math.round(total * 0.72);
+    var worship = Math.round(total * 0.09);
+    var absent = Math.round(total * 0.06);
+    var attended = present + worship;
+    var bud = m.bud;
+    var claim = bud.hasBudget ? Math.round(bud.budget * 0.34) : 0;
+    return {
+      name: m.name,
+      day: {
+        total: total, present: present, worship: worship, absent: absent,
+        attended: attended, unchecked: Math.max(0, total - attended - absent),
+        rate: rate1(attended, total), recorded: total
+      },
+      offer: { people: Math.round(total * 0.55), amount: 0, records: Math.round(total * 0.55) },
+      bud: {
+        year: bud.year, budget: bud.budget, claim: claim,
+        expense: bud.hasBudget ? Math.round(bud.budget * 0.21) : 0, other: bud.other,
+        remain: bud.budget - claim, rate: rate1(claim, bud.budget), hasBudget: bud.hasBudget
+      }
+    };
+  }
+
+  /* =====================================================================
+     기준 주일 계산
+     ===================================================================== */
+  function recordedSundays() {
+    var set = {};
+    depts.forEach(function (d) {
+      var att = d.data.attendance || {};
+      Object.keys(att).forEach(function (day) {
+        if (!isSunday(day)) return;
+        var rec = att[day];
+        if (!rec || typeof rec !== 'object') return;
+        var any = Object.keys(rec).some(function (id) {
+          return !!(rec[id] && normStatus(rec[id].status));
+        });
+        if (any) set[day] = 1;
+      });
+      (d.data.offerings || []).forEach(function (o) {
+        if (o && isSunday(o.date)) set[o.date] = 1;
+      });
+    });
+    return Object.keys(set).sort();
+  }
+
+  function recompute() {
+    var sundays = recordedSundays();
+    var prevLatest = latestSunday;
+    hasRecords = sundays.length > 0;
+    latestSunday = hasRecords ? sundays[sundays.length - 1] : currentSunday();
+    if (!viewSunday) viewSunday = latestSunday;
+    else if (prevLatest && viewSunday === prevLatest && latestSunday !== prevLatest) {
+      viewSunday = latestSunday;   /* 새 주일 기록이 올라오면 그 주일을 따라간다 */
+    }
+  }
+
+  /* =====================================================================
+     화면 그리기
+     ===================================================================== */
+  function metricsOf(d, sunday) {
+    var m = {
+      name: d.data.deptName || d.cfg.name,
+      day: dayStats(d, sunday),
+      offer: offeringStats(d, sunday),
+      bud: budgetStats(d, sunday)
+    };
+    return exam ? sampleMetrics(m) : m;
+  }
+
+  function offerTexts(o) {
+    if (o.amount > 0) return { main: won(o.amount), sub: o.people + '명 참여' };
+    if (o.people > 0) return { main: o.people + '명', sub: '금액 없이 명단 기록' };
+    return { main: '0명', sub: '기록 없음' };
+  }
+
+  function render() {
+    var sunday = viewSunday || currentSunday();
+    var items = depts.map(function (d) { return { d: d, m: metricsOf(d, sunday) }; });
+    renderWeek(sunday, items);
+    renderTotal(items, sunday);
+    renderDepts(items, sunday);
+    renderUpdated();
+  }
+
+  function renderWeek(sunday, items) {
+    setText('week-date-main', dayLabel(sunday));
+    var dt = toDate(sunday);
+    var sub = dt.getFullYear() + '년 · 주일';
+    if (sunday === currentSunday()) sub += ' · 이번 주';
+    setText('week-date-sub', sub);
+
+    var chip = $('week-chip');
+    if (sunday > currentSunday()) chip.textContent = '아직 오지 않은 주일';
+    else if (!hasRecords) chip.textContent = sunday === currentSunday() ? '이번 주' : '기록 없는 주일';
+    else if (sunday === latestSunday && sunday === currentSunday()) chip.textContent = '이번 주 · 최근 기록';
+    else if (sunday === latestSunday) chip.textContent = '가장 최근 기록 주일';
+    else if (sunday === currentSunday()) chip.textContent = '이번 주';
+    else chip.textContent = '지난 주일 보기';
+    $('jump-latest').disabled = (sunday === latestSunday);
+
+    /* 그 주일에 아무 부서도 기록이 없으면 한 줄로 알려 준다 */
+    var recorded = 0;
+    (items || []).forEach(function (it) { recorded += it.m.day.recorded; });
+    $('week-hint').hidden = recorded > 0;
+  }
+
+  function renderTotal(items, sunday) {
+    var thisWeek = sunday === currentSunday();
+    var t = { total: 0, attended: 0, present: 0, worship: 0, absent: 0, people: 0, amount: 0, budget: 0, claim: 0, remain: 0 };
+    var years = {};
+    var connected = 0;
+    items.forEach(function (it) {
+      var m = it.m;
+      if (it.d.ok) connected += 1;
+      t.total += m.day.total;
+      t.attended += m.day.attended;
+      t.present += m.day.present;
+      t.worship += m.day.worship;
+      t.absent += m.day.absent;
+      t.people += m.offer.people;
+      t.amount += m.offer.amount;
+      t.budget += m.bud.budget;
+      t.claim += m.bud.claim;
+      t.remain += m.bud.remain;
+      if (m.bud.hasBudget) years[m.bud.year] = 1;
+    });
+
+    var rate = rate1(t.attended, t.total);
+    setText('t-total', comma(t.total) + '명');
+    setText('t-att', comma(t.attended) + '명');
+    setText('t-att-label', thisWeek ? '이번 주 출석' : '그 주일 출석');
+    setText('t-rate', pct(rate));
+    setBar('t-bar', rate);
+
+    var off = offerTexts({ people: t.people, amount: t.amount });
+    setText('t-offer-label', thisWeek ? '이번 주 헌금' : '그 주일 헌금');
+    setText('t-offer', off.main);
+    setText('t-offer-sub', off.sub);
+
+    var yearList = Object.keys(years).sort();
+    var label = yearList.length === 1 ? (yearList[0] + '년 예산 합계') : (yearList.length ? '예산 합계(연도별)' : '올해 예산 합계');
+    setText('t-budget-label', label);
+    setText('t-budget', t.budget > 0 ? won(t.budget) : '예산 미등록');
+
+    var bRate = rate1(t.claim, t.budget);
+    setText('t-budget-sub', t.budget > 0
+      ? '집행률 ' + pct(bRate) + ' · 남은 예산 ' + wonSigned(t.remain)
+      : '부서 화면에 예산을 넣으면 여기에 나옵니다');
+    setBar('t-budget-bar', bRate);
+    var budBar = $('t-budget-bar');
+    if (budBar) budBar.style.background = bRate > 100
+      ? 'linear-gradient(90deg,#f0a1a1,#e06060)'
+      : 'linear-gradient(90deg,#f2ce86,#e0a94f)';
+    var yearNote = yearList.length > 1
+      ? ' · ' + items.filter(function (it) { return it.m.bud.hasBudget; })
+          .map(function (it) { return (it.d.cfg.appLabel || it.m.name.replace(/^벧엘교회\s*/, '')) + ' ' + it.m.bud.year; }).join(' · ')
+      : '';
+    setText('t-budget-note', '청구 ' + won(t.claim) + ' / 예산 ' + won(t.budget) + ' · 집행률 ' + pct(bRate) + yearNote);
+
+    setText('t-depts', '부서 ' + items.length + '곳' + (connected < items.length ? ' · ' + (items.length - connected) + '곳 연결 안 됨' : ''));
+  }
+
+  function renderDepts(items, sunday) {
+    var thisWeek = sunday === currentSunday();
+    var html = items.map(function (it) {
+      var d = it.d, m = it.m, day = m.day, off = m.offer, bud = m.bud;
+      var offer = offerTexts(off);
+      var tag = d.cfg.tag ? '<span class="dept-tag">' + esc(d.cfg.tag) + '</span>' : '';
+      var warn = '';
+      if (!d.ok) warn = '<p class="dept-warn">⚠️ 연결하지 못해 마지막 값을 보여 줍니다</p>';
+      else if (d.error) warn = '<p class="dept-warn">⚠️ ' + esc(d.error) + ' (일부 숫자가 비어 있을 수 있습니다)</p>';
+      else if (!day.total) warn = '<p class="dept-warn">이 부서는 아직 학생 명단이 없습니다 · 부서 앱에서 등록하면 여기에 나타납니다</p>';
+
+      var remainText = bud.hasBudget ? wonSigned(bud.remain) : '예산 미등록';
+      var appName = d.cfg.appLabel || (m.name.replace(/^벧엘교회\s*/, '') || '부서');
+
+      return '' +
+        '<article class="card dept">' +
+          '<div class="dept-head">' +
+            '<h3>' + esc(m.name) + '</h3>' +
+            tag +
+            '<span class="dept-rate" style="color:' + rateColor(day.rate, day.recorded > 0) + '">' + pct(day.rate) + '</span>' +
+          '</div>' +
+          '<div class="dept-stats">' +
+            '<div class="ds"><b>' + comma(day.total) + '</b><small>재적</small></div>' +
+            '<div class="ds"><b>' + comma(day.present) + '</b><small>출석</small></div>' +
+            '<div class="ds worship"><b>' + comma(day.worship) + '</b><small>본당</small></div>' +
+            '<div class="ds absent"><b>' + comma(day.absent) + '</b><small>결석</small></div>' +
+          '</div>' +
+          '<div class="bar"><i style="width:' + Math.max(0, Math.min(100, day.rate)) + '%;background:' + rateColor(day.rate, day.recorded > 0) + '"></i></div>' +
+          '<div class="dept-money">' +
+            '<div><small>' + (thisWeek ? '이번 주 헌금' : '그 주일 헌금') + '</small><b>' + esc(offer.main) + '</b></div>' +
+            '<div><small>' + (bud.hasBudget ? esc(bud.year + '년 남은 예산') : '남은 예산') + '</small><b' +
+              (bud.hasBudget && bud.remain < 0 ? ' style="color:var(--red)"' : '') + '>' + esc(remainText) + '</b></div>' +
+          '</div>' +
+          warn +
+          '<a class="dept-open" href="' + esc(d.cfg.app) + '" target="_blank" rel="noopener">' +
+            esc(appName) + ' 앱 열기 →</a>' +
+        '</article>';
+    }).join('');
+    $('dept-list').innerHTML = html;
+  }
+
+  function renderUpdated() {
+    var el = $('updated');
+    if (!el) return;
+    el.textContent = lastUpdated ? '마지막 갱신 ' + timeLabel(lastUpdated) : '마지막 갱신 —';
+  }
+
+  function renderSync() {
+    var pill = $('sync-pill');
+    if (!pill) return;
+    var anyOk = depts.some(function (d) { return d.ok; });
+    var cls = 'sync', text = '⚪ 연결 중';
+    if (loading) { cls += ''; text = '⚪ 연결 중'; }
+    else if (anyOk) { cls += ' live'; text = '🟢 실시간'; }
+    else { cls += ' off'; text = '🟠 오프라인'; }
+    pill.className = cls;
+    if (pill.textContent !== text) pill.textContent = text;
+    pill.title = anyOk
+      ? '부서 앱이 기록하면 이 화면 숫자가 바로 바뀝니다' + (lastUpdated ? ' · 마지막 ' + timeLabel(lastUpdated) : '')
+      : '서버에 연결하지 못했습니다 · 🔄 새로고침을 눌러 주세요';
+  }
+
+  /* =====================================================================
+     실시간 — 출석이 바뀌면 바로 다시 읽는다(작은 자료 하나만)
+     ===================================================================== */
+  function connectStream(d) {
+    if (typeof EventSource === 'undefined' || d.es) return;
+    try {
+      var es = new EventSource(DB + d.cfg.path + '/attendance.json');
+      var onChange = function () { scheduleAttendanceReload(d); };
+      es.addEventListener('put', onChange);
+      es.addEventListener('patch', onChange);
+      es.addEventListener('keep-alive', function () { d.ok = true; renderSync(); });
+      es.onerror = function () { /* 브라우저가 알아서 다시 붙는다 — 2분 확인 주기가 뒤를 받친다 */ };
+      d.es = es;
+    } catch (e) { /* 실시간 연결이 안 되면 주기 확인만 쓴다 */ }
+  }
+
+  function scheduleAttendanceReload(d) {
+    if (d.timer) clearTimeout(d.timer);
+    d.timer = setTimeout(function () {
+      d.timer = null;
+      fetchJson(d.cfg.path + '/attendance').then(function (value) {
+        d.data.attendance = normalizeField('attendance', value);
+        d.ok = true; d.error = '';
+        $('net-warn').hidden = true;
+        recompute();
+        lastUpdated = Date.now();
+        render();
+        renderSync();
+      }, function () {
+        d.error = '출석 자료를 다시 읽지 못했습니다';
+        render();
+      });
+    }, 1200);
+  }
+
+  /* =====================================================================
+     잠금
+     ===================================================================== */
+  function unlocked() {
+    try { return sessionStorage.getItem(PASS_KEY) === '1'; } catch (e) { return false; }
+  }
+  function rememberUnlock() {
+    try { sessionStorage.setItem(PASS_KEY, '1'); } catch (e) { /* 저장을 못 해도 이번에는 열어 준다 */ }
+  }
+
+  function showBoard() {
+    $('lock').hidden = true;
+    $('board').hidden = false;
+    renderSync();
+    loadAll().then(function () {
+      depts.forEach(connectStream);
+    });
+    setInterval(function () {
+      if (document.visibilityState === 'visible') loadAll();
+    }, POLL_MS);
+  }
+
+  function submitPin(ev) {
+    if (ev) ev.preventDefault();
+    var input = $('pin');
+    var value = String(input.value || '').replace(/[^0-9]/g, '');
+    if (value === PIN) {
+      $('pin-error').textContent = '';
+      rememberUnlock();
+      showBoard();
+      return;
+    }
+    input.value = '';
+    $('pin-error').textContent = value ? '비밀번호가 맞지 않습니다.' : '4자리 비밀번호를 눌러 주세요.';
+    var card = document.querySelector('.lock-card');
+    if (card) {
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+    }
+    try { input.focus(); } catch (e) {}
+  }
+
+  /* =====================================================================
+     버튼
+     ===================================================================== */
+  function bind() {
+    $('lock-form').addEventListener('submit', submitPin);
+    $('pin').addEventListener('input', function () {
+      this.value = String(this.value || '').replace(/[^0-9]/g, '').slice(0, 4);
+      if ($('pin-error').textContent) $('pin-error').textContent = '';
+    });
+
+    $('prev-week').addEventListener('click', function () {
+      viewSunday = shiftWeek(viewSunday || currentSunday(), -1);
+      render();
+    });
+    $('next-week').addEventListener('click', function () {
+      viewSunday = shiftWeek(viewSunday || currentSunday(), 1);
+      render();
+    });
+    $('jump-latest').addEventListener('click', function () {
+      viewSunday = latestSunday || currentSunday();
+      render();
+    });
+    $('refresh').addEventListener('click', function () {
+      if (loading) return;
+      var btn = $('refresh');
+      btn.disabled = true;
+      btn.textContent = '🔄 확인 중…';
+      loadAll().then(function () {
+        btn.disabled = false;
+        btn.textContent = '🔄 새로고침';
+      }, function () {
+        btn.disabled = false;
+        btn.textContent = '🔄 새로고침';
+      });
+    });
+
+    $('exam-toggle').addEventListener('click', function () { setExam(!exam); });
+    $('exam-off').addEventListener('click', function () { setExam(false); });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && !$('board').hidden) loadAll();
+    });
+    window.addEventListener('online', function () {
+      if (!$('board').hidden) loadAll();
+    });
+  }
+
+  function setExam(on) {
+    exam = !!on;
+    try { sessionStorage.setItem(EXAM_KEY, exam ? '1' : '0'); } catch (e) {}
+    $('exam-bar').hidden = !exam;
+    setText('exam-toggle', exam ? '🧪 예시 수치 끄기' : '🧪 예시 수치로 보기');
+    render();
+  }
+
+  /* =====================================================================
+     시작
+     ===================================================================== */
+  function boot() {
+    bind();
+    try { exam = sessionStorage.getItem(EXAM_KEY) === '1'; } catch (e) { exam = false; }
+    $('exam-bar').hidden = !exam;
+    if (unlocked()) {
+      $('board').hidden = false;
+      $('lock').hidden = true;
+      showBoard();
+    } else {
+      $('lock').hidden = false;
+      try { $('pin').focus(); } catch (e) {}
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>

@@ -18,6 +18,10 @@
     python3 tools/make-seed-demo.py      # (처음 한 번) 예시 자료 만들기
     python3 tools/rebuild-demo.py        # 체험판 index.html 새로 만들기
     python3 tools/rebuild-demo.py --source <파일>   # 다른 원본으로 만들기
+
+⚠️ 이 스크립트가 다시 만드는 것은 index.html · rsvp.html · card.html 세 개뿐이다.
+    같은 폴더의 total.html(⛪ 교회학교 전체 현황판)은 손으로 고치는 별도 페이지라서
+    여기서 만들지도, 지우지도, 덮어쓰지도 않는다 — 그대로 두어야 배포 뒤에도 살아 있다.
 """
 import json
 import os
@@ -486,6 +490,10 @@ def main():
     with open(HTML, encoding="utf-8") as f:
         final = f.read()
     check_no_real_data(final)
+
+    # ⛪ 교회학교 전체 현황판(total.html)은 이 스크립트가 만들지 않는다 — 지워지지 않았는지만 본다
+    if not os.path.exists(os.path.join(SITE, "total.html")):
+        print("⚠️ total.html(교회학교 전체 현황판)이 없습니다 — 이 파일은 rebuild-demo.py 가 만들지 않습니다.")
 
 
 if __name__ == "__main__":

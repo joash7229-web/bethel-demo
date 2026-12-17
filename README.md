@@ -36,3 +36,16 @@ python3 tools/rebuild-demo.py       # 미니앱 원본 → 체험판 index.html
 python3 tools/test-demo.py          # 화면·실시간 공유·자료 분리 시험
 bash publish.sh                     # GitHub Pages 배포
 ```
+
+## ⛪ 교회학교 전체 현황판 (total.html)
+
+부서 앱들이 쌓는 자료를 **읽기만** 해서 교회학교 전체 숫자로 합산해 보여 주는 별도 페이지입니다.
+
+- 주소 : https://joash7229-web.github.io/bethel-demo/total.html
+- 비밀번호 : **1004** (부서 앱과 같은 번호 · 한 번 풀면 그 탭에서는 다시 묻지 않음)
+- 보여 주는 것 : 기준 주일별 전체 재적·출석·출석률·헌금, 부서별 재적·출석·본당·결석·남은 예산
+- 보여 주지 않는 것 : 학생·교사 이름과 전화번호 (숫자만 집계)
+- 저장 자리 : `DEPARTMENTS` 배열 한 줄이 부서 하나. 초등부·중등부를 붙일 때는
+  `{ key, path, name, app }` 한 줄만 더하면 그 부서도 자동으로 합산됩니다.
+- 이 파일은 `tools/rebuild-demo.py` 가 만들지 않습니다(손으로 고치는 별도 페이지). 재빌드해도 그대로 둡니다.
+- 확인 : `python3 tools/check-total.py` (360px·430px 화면, 합산·개인정보·가로 넘침 검사)
