@@ -21,6 +21,9 @@
 <style>
 /* ===== 벧엘교회 부서 체험판 — 주일 출석·심방 수첩 (자체 완결형 스타일) ===== */
 :root{
+  /* 화면 맨 아래·가운데에 떠 있는 폰/브라우저의 버튼(⌃)이 앱 단추를 가리지 않도록 화면 끝에 두는 여유.
+     (2026-12-17 흥국 님 "눌려서 입력이 안되서" — [＋ 입출금 입력]이 가려지던 문제) */
+  --bottom-clear:88px;
   --bg:#f4f1e9;
   --surface:#fffdf9;
   --surface-2:#f8f5ee;
@@ -101,7 +104,7 @@ body{
   font-size:15px;
   line-height:1.5;
   -webkit-tap-highlight-color:transparent;
-  padding-bottom:calc(1.5rem + env(safe-area-inset-bottom));
+  padding-bottom:calc(1.5rem + var(--bottom-clear) + env(safe-area-inset-bottom));
 }
 h1,h2,h3,h4,p{margin:0}
 button{font-family:inherit}
@@ -1707,6 +1710,8 @@ body.large-font .care-chip{font-size:12.5px}
 .settle-head h3{font-size:13.5px;font-weight:800;color:var(--strong);margin:0;min-width:0}
 .settle-head-acts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;min-width:0}
 .settle-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;min-width:0}
+/* 좁은 화면에서 고른 값이 드롭다운 화살표에 겹치지 않도록 오른쪽에 화살표 자리를 비워 둔다 */
+.settle-filters .select{padding-right:26px;text-overflow:ellipsis}
 .settle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:7px;min-width:0}
 .settle-cell{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
 .settle-cell span{display:block;font-size:10.5px;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2116,6 +2121,10 @@ body.simple-mode .rsvp-box-acts .btn{min-height:44px;font-size:13.5px}
 .bp-open-btn{min-height:46px;font-size:14px;font-weight:800;justify-content:center;width:100%}
 .bp-entry-sum{margin:0;font-size:11px;font-weight:700;color:var(--muted);text-align:center;line-height:1.5;word-break:keep-all}
 #budget-plan-modal .modal-box{max-width:560px}
+/* 창 안의 연도 고르기 — 제목·설명 아래에 작게 한 줄 */
+.bp-year-row{display:flex;align-items:center;gap:8px;margin-top:7px;max-width:210px}
+.bp-year-row .label{margin:0;white-space:nowrap}
+.bp-year-row .select{min-height:34px;font-size:13px;font-weight:800;padding-right:26px}
 /* 상단 큰 숫자 — 총예산 / 배정 합계 / 남은 금액 딱 세 칸 */
 .bp-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
 .bp-tot{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 4px;min-width:0;text-align:center}
@@ -2285,6 +2294,10 @@ body.admin-mode .admin-only.hidden{display:none}
 .bulk-sms-scope .chip{min-height:38px;font-size:12.5px;font-weight:800;padding:6px 11px}
 .bsms-row{cursor:pointer}
 .bsms-row .bsms-phone{margin-left:auto;font-size:11px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bsms-row.bsms-parent{background:var(--surface-2)}
+.bsms-row.bsms-parent .bulk-name{color:var(--violet)}
+.bulk-sms-who{margin-top:-3px}
+.bulk-sms-who .chip{min-height:34px;font-size:12px}
 .bsms-row.off{opacity:.62}
 .bulk-sms-acts{display:flex;flex-direction:column;gap:7px;margin-top:11px}
 .bulk-sms-acts2{display:flex;gap:6px;flex-wrap:wrap}
@@ -2293,7 +2306,7 @@ body.admin-mode .admin-only.hidden{display:none}
 .bulk-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .bulk-count{font-size:12px;font-weight:800;color:var(--muted);margin-left:auto}
 .bulk-all{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:6px}
-.bulk-list{display:flex;flex-direction:column;gap:5px;max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px;background:var(--surface-2)}
+.bulk-list{display:flex;flex-direction:column;gap:5px;max-height:34vh;flex:0 0 auto;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px;background:var(--surface-2)}
 .bulk-row{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:9px;background:var(--surface);border:1px solid var(--line);min-width:0}
 .bulk-row .bulk-name{font-size:13px;font-weight:800;color:var(--strong);white-space:nowrap}
 .bulk-row .bulk-sub{font-size:11.5px;font-weight:600;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2548,7 +2561,7 @@ body.simple-mode .att-memo{display:none}
       <button id="nav-tab-duty" data-simple="0" onclick="switchTab('duty')" class="tab tab-admin"><span class="ic">🙏</span> 당번표</button>
       <button id="nav-tab-report" data-simple="0" onclick="switchTab('report')" class="tab tab-admin"><span class="ic">📄</span> 총무 보고서</button>
       <button id="nav-tab-export" data-simple="0" onclick="switchTab('export')" class="tab tab-admin"><span class="ic">💾</span> 백업·엑셀</button>
-      <button type="button" id="nav-tab-sms" data-simple="0" onclick="openBulkSmsModal()" class="tab tab-admin tab-sms admin-only" title="교사·학생에게 같은 안내를 문자로 한 번에 보냅니다 (화면을 바꾸지 않고 문자 창만 열립니다)"><span class="ic">💬</span> 단체문자</button>
+      <button type="button" id="nav-tab-sms" data-simple="0" onclick="openBulkSmsModal()" class="tab tab-admin tab-sms admin-only" title="교사·학생·학부모에게 같은 안내를 문자로 한 번에 보냅니다 (화면을 바꾸지 않고 문자 창만 열립니다)"><span class="ic">💬</span> 단체문자</button>
     </div>
   </nav>
 </header>
@@ -2562,7 +2575,7 @@ body.simple-mode .att-memo{display:none}
     <button class="btn btn-sm btn-share btn-quiet-hide" id="btn-share-guide" onclick="openShareGuideModal()" title="카톡·선생님과 쉽게 나누는 방법"><span class="lbl"><span class="ic">📤</span> 공유 방법</span></button>
     <button class="btn btn-sm btn-ghost btn-quiet-hide" onclick="openClassManageModal()">반·교사 설정</button>
     <button class="btn btn-sm btn-ghost btn-quiet-hide" onclick="openBirthdayModal()" title="생일 달력"><span class="lbl"><span class="ic">🎂</span> 생일</span></button>
-    <button class="btn btn-sm btn-kakao btn-quiet-hide" id="btn-mast-sms" onclick="openBulkSmsModal()" title="교사·학생에게 같은 안내를 문자로 한 번에 보냅니다 (관리자모드 · 교사 관리·개인신상 탭에서도 열 수 있습니다)"><span class="lbl"><span class="ic">💬</span> 단체문자</span></button>
+    <button class="btn btn-sm btn-kakao btn-quiet-hide" id="btn-mast-sms" onclick="openBulkSmsModal()" title="교사·학생·학부모에게 같은 안내를 문자로 한 번에 보냅니다 (관리자모드 · 교사 관리·개인신상 탭에서도 열 수 있습니다)"><span class="lbl"><span class="ic">💬</span> 단체문자</span></button>
     <button class="btn btn-sm btn-brass btn-quiet-hide" onclick="openNewStudentModal()">+ 신상카드</button>
   </div>
   <div class="qsearch-wrap" id="qsearch-wrap">
@@ -3621,6 +3634,9 @@ body.simple-mode .att-memo{display:none}
           <p class="panel-sub">예산 청구(재정부에서 받은 돈)는 총예산에서 차감하고, 지출은 통장 잔액에서 빠집니다. 기타 수입(찬조·이월)은 총예산과 상관없이 잔액에만 더해집니다. 💰 헌금 탭(이름 명단)과는 따로 관리됩니다.</p>
         </div>
         <div class="ledger-head">
+          <!-- 화면 아래 카드까지 내리지 않아도 바로 입력칸이 열리는 단추 (2026-12-17 — 화면 맨 아래에 뜬 떠 있는 버튼이
+               아래쪽 [＋ 입출금 입력]을 가려 누를 수 없던 문제) -->
+          <button type="button" class="btn btn-primary btn-sm" id="ledger-head-open" onclick="openLedgerFormFromHead()" title="화면 맨 아래까지 내리지 않아도 입출금 입력칸이 열립니다">＋ 입출금 입력</button>
           <button type="button" class="btn btn-kakao btn-sm" id="ledger-share-btn" onclick="shareLedgerMonth()">📤 월간 재정 보고 카톡 복사</button>
           <button type="button" class="btn btn-outline btn-sm" id="ledger-csv-btn" onclick="exportLedgerCSV()">📥 회계 장부 CSV(엑셀)</button>
         </div>
@@ -3991,7 +4007,7 @@ body.simple-mode .att-memo{display:none}
         <div class="danger-zone">
           <button class="btn btn-soft-red btn-block" onclick="openResetConfirmModal()">초기 기본 명단(88명)으로 되돌리기</button>
         </div>
-        <p class="hint" id="app-build-line" style="margin-top:10px;text-align:center;color:var(--faint)">이 앱 판 · 2026-12-17 11:50</p>
+        <p class="hint" id="app-build-line" style="margin-top:10px;text-align:center;color:var(--faint)">이 앱 판 · 2026-12-17 13:20</p>
       </div>
 
     </div>
@@ -4025,7 +4041,7 @@ body.simple-mode .att-memo{display:none}
         <button type="button" class="hub-btn" onclick="bulkHubGo('year')"><b>📅 1년 행사 계획</b><span>1~12월 행사를 한 번에 입력·수정</span></button>
         <button type="button" class="hub-btn" onclick="bulkHubGo('teachers-present')"><b>🙋 교사 출석</b><span>교사 관리 탭 열기</span></button>
         <button type="button" class="hub-btn" onclick="openPinChangeModal()"><b>🔑 공통 비밀번호 변경</b><span>지금 비밀번호를 확인한 뒤에만 바뀝니다</span></button>
-        <button type="button" class="hub-btn" onclick="bulkHubGo('sms')"><b>💬 단체문자 보내기</b><span>교사·학생에게 같은 안내를 한 번에</span></button>
+        <button type="button" class="hub-btn" onclick="bulkHubGo('sms')"><b>💬 단체문자 보내기</b><span>교사·학생·학부모에게 같은 안내를 한 번에</span></button>
       </div>
     </div>
   </div>
@@ -4073,7 +4089,7 @@ body.simple-mode .att-memo{display:none}
     <div class="modal-head">
       <div>
         <h3>💬 단체문자 보내기</h3>
-        <p>교사·학생에게 같은 안내를 한 번에 보냅니다. 문자 앱이 열리면 [보내기]만 누르면 됩니다.</p>
+        <p>교사·학생·학부모(보호자)에게 같은 안내를 한 번에 보냅니다. 문자 앱이 열리면 [보내기]만 누르면 됩니다.</p>
       </div>
       <button class="modal-close" onclick="closeBulkSmsModal()" aria-label="닫기">✕</button>
     </div>
@@ -4081,10 +4097,16 @@ body.simple-mode .att-memo{display:none}
       <div class="bulk-sms-scope" role="group" aria-label="받는 사람 고르기">
         <button type="button" class="chip" id="bulk-sms-scope-teachers" onclick="setBulkSmsScope('teachers')">👩‍🏫 교사 전체</button>
         <button type="button" class="chip" id="bulk-sms-scope-students" onclick="setBulkSmsScope('students')">🎓 학생 전체</button>
+        <button type="button" class="chip" id="bulk-sms-scope-parents" onclick="setBulkSmsScope('parents')">👨‍👩‍👧 학부모 전체</button>
         <button type="button" class="chip" id="bulk-sms-scope-class" onclick="setBulkSmsScope('class')">🏫 학년·반별</button>
       </div>
       <div class="bulk-target" id="bulk-sms-class-row" style="display:none">
         <select class="select" id="bulk-sms-class" onchange="onBulkSmsClassChange()" aria-label="학년·반 고르기"></select>
+      </div>
+      <div class="bulk-sms-scope bulk-sms-who" id="bulk-sms-who-row" role="group" aria-label="학년·반 안에서 누구에게 보낼지 고르기" style="display:none">
+        <button type="button" class="chip" id="bulk-sms-who-student" onclick="setBulkSmsWho('student')">🎓 학생</button>
+        <button type="button" class="chip" id="bulk-sms-who-parent" onclick="setBulkSmsWho('parent')">👨‍👩‍👧 학부모</button>
+        <button type="button" class="chip" id="bulk-sms-who-both" onclick="setBulkSmsWho('both')">👥 학생+학부모</button>
       </div>
       <div class="bulk-tools">
         <label class="bulk-all"><input type="checkbox" class="check" id="bulk-sms-all" checked onchange="toggleBulkSmsAll(this.checked)" /> 전체 선택</label>
@@ -4103,7 +4125,7 @@ body.simple-mode .att-memo{display:none}
           <button type="button" class="btn btn-sm btn-outline" id="bulk-sms-copy-text" onclick="copyBulkSmsMessage()">📋 문자 내용 복사</button>
         </div>
       </div>
-      <p class="hint" style="margin-top:9px">문자 앱이 열리지 않는 화면(앱·PC)에서는 [📋 문자 내용 복사]와 [📋 번호 목록 복사]로 직접 보내면 됩니다.</p>
+      <p class="hint" style="margin-top:9px">학부모 번호는 [👤 개인신상]의 보호자 연락처에서 가져옵니다. 같은 번호는 한 번만 들어갑니다.<br />문자 앱이 열리지 않는 화면(앱·PC)에서는 [📋 문자 내용 복사]와 [📋 번호 목록 복사]로 직접 보내면 됩니다.</p>
     </div>
   </div>
 </div>
@@ -5417,6 +5439,11 @@ body.simple-mode .att-memo{display:none}
       <div>
         <h3 id="budget-plan-title">📋 2027년 예산 맞추기</h3>
         <p>행사명과 예상 금액만 적으면 총예산에 맞춰 얼마가 남았는지 바로 보입니다.</p>
+        <!-- 2026-12-17 흥국 님 "모든 곳에서 연도 자유롭게" — 창 안에서 바로 그 해를 바꿔 본다 -->
+        <div class="bp-year-row">
+          <label class="label" for="bp-year">연도</label>
+          <select id="bp-year" class="select select-slim" aria-label="예산 배분 연도" onchange="onBudgetPlanYearChange(this.value)"></select>
+        </div>
       </div>
       <button type="button" class="modal-close" onclick="closeBudgetPlanModal()" aria-label="닫기">✕</button>
     </div>
@@ -16297,7 +16324,7 @@ const BULLETIN_IMAGE_MAX = 1200;      /* 긴 변 기준 — 글자가 읽히는 
 const BULLETIN_IMAGE_QUALITY = 0.78;  /* JPEG 품질 */
 const BULLETIN_FILE_WARN_BYTES = 2 * 1024 * 1024;  /* 2MB 가 넘으면 한 번 물어본다 */
 /* 이 앱의 판(빌드) 표시 — 폰이 예전 화면을 기억하고 있을 때 어느 판인지 알아보는 데 쓴다 */
-const APP_BUILD = '2026-12-17 11:50';
+const APP_BUILD = '2026-12-17 13:20';
 const BULLETIN_STATE_SOFT_CHARS = 1800000;         /* 저장값 약 3.6MB — 슬슬 위험 */
 const BULLETIN_STATE_HARD_CHARS = 2300000;         /* 약 4.6MB — 저장 막음 */
 
@@ -18622,18 +18649,23 @@ let settleMonth = 'ALL';      /* ALL | '1' ~ '12' */
 let settleType = 'ALL';
 
 function settlementYears() {
-  const years = {};
+  /* 기록이 아직 없어도 작년·올해·내년·내후년(2025~2028)은 늘 고를 수 있게 한다 — 회계·출석 통계와 같은 기준
+     (2026-12-17 흥국 님 — "결산표 연도에 2027년이 없다") */
+  const years = yearChoiceBase();
   offeringsAll().forEach(function (o) {
     const y = String(o.date || '').slice(0, 4);
     if (/^\d{4}$/.test(y)) years[y] = true;
   });
-  years[String(new Date().getFullYear())] = true;
   return Object.keys(years).sort().reverse();
 }
 
 function populateSettlementSelects() {
   const years = settlementYears();
-  if (!settleYear || years.indexOf(settleYear) === -1) settleYear = years[0] || String(new Date().getFullYear());
+  if (!settleYear || years.indexOf(String(settleYear)) === -1) {
+    /* 기본값은 올해 — 올해 기록이 목록에 없으면 가장 최근 해 */
+    const nowY = String(new Date().getFullYear());
+    settleYear = years.indexOf(nowY) !== -1 ? nowY : (years[0] || nowY);
+  }
   const ySel = document.getElementById('settle-year');
   if (ySel) {
     ySel.innerHTML = years.map(function (y) { return '<option value="' + y + '">' + y + '년</option>'; }).join('');
@@ -18641,8 +18673,9 @@ function populateSettlementSelects() {
   }
   const mSel = document.getElementById('settle-month');
   if (mSel) {
-    let html = '<option value="ALL">' + settleYear + '년 전체</option>';
-    for (let m = 1; m <= 12; m++) html += '<option value="' + m + '">' + settleYear + '년 ' + m + '월</option>';
+    /* 연도는 바로 위 [연도] 칸에 있으므로 기간 칸은 짧게 적어 화살표에 가리지 않게 한다 */
+    let html = '<option value="ALL">1~12월</option>';
+    for (let m = 1; m <= 12; m++) html += '<option value="' + m + '">' + m + '월</option>';
     mSel.innerHTML = html;
     mSel.value = settleMonth;
   }
@@ -18988,11 +19021,13 @@ function ledgerSorted(list) {
 function defaultViewYear() {
   return String(Math.max(2027, new Date().getFullYear()));
 }
-/* 연도 고르기 기본값 — 기록이 아직 없어도 작년·올해·내년·내후년은 늘 고를 수 있게 한다.
-   (해가 바뀌기 전에 다음 해 총예산을 미리 잡아 둘 수 있어야 하므로 nowY + 1, nowY + 2 를 넣는다) */
+/* 연도 고르기 기본값 — 2025~2030년은 기록이 없어도 늘 고를 수 있게 한다.
+   (2026-12-17 흥국 님 : "모든 곳에서 연도 자유롭게 선택하기" — 회계·헌금 결산·총무 보고서·출석 통계·예산 배분·1년 행사 계획이 모두 이 목록을 함께 쓴다)
+   해가 바뀌어 2030년이 지나면 그때는 올해 기준 작년·올해·내년·내후년도 함께 넣는다. */
 function yearChoiceBase() {
   const nowY = new Date().getFullYear();
   const years = {};
+  for (let y = 2025; y <= 2030; y++) years[String(y)] = 1;
   [nowY - 1, nowY, nowY + 1, nowY + 2].forEach(function (y) { years[String(y)] = 1; });
   years[defaultViewYear()] = 1;
   return years;
@@ -19725,6 +19760,12 @@ function renderBudgetPlan() {
   const y = ledgerSelectedYear();
   const sum = budgetPlanSummary(y);
   budgetPlanPaintEntry(sum);
+  /* 창 안의 연도 칸도 다른 화면과 같은 목록(2025~2030년 + 자료가 있는 해)을 쓴다 */
+  const ySel = document.getElementById('bp-year');
+  if (ySel) {
+    ySel.innerHTML = ledgerYearOptions().map(function (v) { return '<option value="' + v + '">' + v + '년</option>'; }).join('');
+    ySel.value = y;
+  }
   const box = document.getElementById('budget-plan-body');
   if (!box) return;
   const head = '<div class="bp-totals">' +
@@ -19772,6 +19813,13 @@ function openBudgetPlanModal() {
   if (cat) { try { cat.focus({ preventScroll: true }); } catch (e) { try { cat.focus(); } catch (e2) {} } }
 }
 function closeBudgetPlanModal() { closeModal('budget-plan-modal'); }
+/* 예산 배분 창에서 고른 연도 — 회계 탭 연도·요약도 함께 그 해로 맞춘다 */
+function onBudgetPlanYearChange(value) {
+  onLedgerYearChange(value);
+  renderBudgetPlan();
+  const sel = document.getElementById('bp-year');
+  if (sel) sel.value = ledgerSelectedYear();
+}
 /* 예산 배분 창의 총예산 칸 — 금액을 누르면 바로 고치고, 바꾸면 그 해 총예산으로 저장·공유된다 */
 function bpBudgetText(amount) {
   const n = Math.max(0, Math.round(Number(amount) || 0));
@@ -22011,8 +22059,24 @@ function setLedgerFormOpen(on) {
   ledgerFormOpen = !!on;
   const card = document.getElementById('ledger-form-card');
   const btn = document.getElementById('ledger-form-open');
+  const headBtn = document.getElementById('ledger-head-open');
   if (card) card.classList.toggle('ledger-collapsed', !ledgerFormOpen);
   if (btn) btn.classList.toggle('hidden', ledgerFormOpen);
+  /* 제목줄의 바로가기는 입력칸이 열려 있는 동안에는 숨긴다(같은 단추가 두 개로 보이지 않게) */
+  if (headBtn) headBtn.classList.toggle('hidden', ledgerFormOpen);
+}
+/* 회계 탭 제목줄의 [＋ 입출금 입력] — 화면 맨 아래 카드까지 내리지 않아도 입력칸을 연다 */
+function openLedgerFormFromHead() {
+  setLedgerFormOpen(true);
+  const card = document.getElementById('ledger-form-card');
+  if (card && card.scrollIntoView) {
+    try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    catch (e) { try { card.scrollIntoView(); } catch (e2) { /* 무시 */ } }
+  }
+  const first = document.getElementById('ledger-title');
+  if (first) {
+    setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (e) { /* 무시 */ } }, 420);
+  }
 }
 function openLedgerForm() {
   setLedgerFormOpen(true);
@@ -22310,21 +22374,23 @@ function applyDeptConfig() {
 }
 
 /* ----- 💬 단체문자 보내기 -----
-   교사·학생에게 같은 안내를 한 번에. 문자 앱이 열리면 [보내기]만 누르면 되고,
+   교사·학생·학부모(보호자)에게 같은 안내를 한 번에. 문자 앱이 열리면 [보내기]만 누르면 되고,
    앱·PC 처럼 sms: 가 막힌 화면에게는 번호·내용 복사로 대신한다. */
 const BULK_SMS_PREFIX = '[벧엘교회 부서 체험판] ';
 /* 지금 부서 이름으로 만든 단체문자 머리말 — 부서 이름을 바꾸면 함께 바뀐다 */
 function bulkSmsPrefix() {
   return '[' + deptNameText() + '] ';
 }
-let bulkSmsScope = 'teachers';
+let bulkSmsScope = 'teachers';     /* teachers · students · parents · class */
 let bulkSmsClassPick = 'all';
+let bulkSmsWho = 'student';       /* 학년·반별일 때만 — student · parent · both */
 let bulkSmsPicked = {};
 
 function openBulkSmsModal(scope) {
   /* 어느 탭에서 열었는지에 따라 받는 사람을 먼저 골라 둔다 (교사 관리 → 교사, 개인신상 → 학생) */
-  bulkSmsScope = (scope === 'students' || scope === 'class') ? scope : 'teachers';
+  bulkSmsScope = (scope === 'students' || scope === 'parents' || scope === 'class') ? scope : 'teachers';
   bulkSmsClassPick = 'all';
+  bulkSmsWho = (bulkSmsScope === 'parents') ? 'parent' : 'student';
   bulkSmsPicked = {};
   const textEl = document.getElementById('bulk-sms-text');
   if (textEl) textEl.value = '';
@@ -22370,6 +22436,13 @@ function bulkSmsInClassPick(s) {
   return true;
 }
 
+/* 학년·반 안에서 누구에게 보낼지 — 학생 / 학부모 / 둘 다 */
+function bulkSmsWants() {
+  if (bulkSmsScope === 'parents') return { student: false, parent: true };
+  if (bulkSmsScope === 'class') return { student: bulkSmsWho !== 'parent', parent: bulkSmsWho !== 'student' };
+  return { student: true, parent: false };
+}
+
 function bulkSmsPool() {
   const out = [];
   if (bulkSmsScope === 'teachers') {
@@ -22377,13 +22450,30 @@ function bulkSmsPool() {
       if (!t) return;
       out.push({ key: 't:' + String(t.id || t.name), name: String(t.name || ''), phone: String(t.phone || ''), sub: teacherRoleText(t), kind: 'teacher' });
     });
-  } else {
-    (appState.students || []).forEach(function (s) {
-      if (!s) return;
-      if (bulkSmsScope === 'class' && !bulkSmsInClassPick(s)) return;
-      out.push({ key: 's:' + String(s.id || s.name), name: String(s.name || ''), phone: String(s.phone || ''), sub: studentClassLabel(s), kind: 'student' });
-    });
+    return out;
   }
+  const wants = bulkSmsWants();
+  (appState.students || []).forEach(function (s) {
+    if (!s) return;
+    if (bulkSmsScope === 'class' && !bulkSmsInClassPick(s)) return;
+    const cls = studentClassLabel(s);
+    const stName = String(s.name || '');
+    const stId = String(s.id || s.name);
+    if (wants.student) {
+      out.push({ key: 's:' + stId, name: stName, phone: String(s.phone || ''), sub: cls, kind: 'student' });
+    }
+    if (wants.parent) {
+      /* 보호자 번호에 적어 둔 (어머니)·(아버지) 같은 메모는 반 이름 뒤에 붙여 둔다 */
+      const note = splitPhoneText(s.parentPhone).note;
+      out.push({
+        key: 'p:' + stId,
+        name: stName ? stName + ' 학부모' : '학부모',
+        phone: String(s.parentPhone || ''),
+        sub: [cls, note].filter(Boolean).join(' · '),
+        kind: 'parent'
+      });
+    }
+  });
   return out;
 }
 
@@ -22395,7 +22485,17 @@ function resetBulkSmsPicks() {
 }
 
 function setBulkSmsScope(scope) {
-  bulkSmsScope = String(scope || 'teachers');
+  const next = String(scope || 'teachers');
+  if (next === 'students') bulkSmsWho = 'student';
+  else if (next === 'parents') bulkSmsWho = 'parent';
+  /* 🏫 학년·반별로 갈 때는 지금 고르던 사람(학생/학부모)을 그대로 이어 간다 */
+  bulkSmsScope = next;
+  resetBulkSmsPicks();
+  renderBulkSms();
+}
+
+function setBulkSmsWho(who) {
+  bulkSmsWho = (who === 'parent' || who === 'both') ? who : 'student';
   resetBulkSmsPicks();
   renderBulkSms();
 }
@@ -22443,12 +22543,19 @@ function bulkSmsMessage() {
 }
 
 function renderBulkSms() {
-  [['teachers', 'bulk-sms-scope-teachers'], ['students', 'bulk-sms-scope-students'], ['class', 'bulk-sms-scope-class']].forEach(function (pair) {
+  [['teachers', 'bulk-sms-scope-teachers'], ['students', 'bulk-sms-scope-students'],
+   ['parents', 'bulk-sms-scope-parents'], ['class', 'bulk-sms-scope-class']].forEach(function (pair) {
     const el = document.getElementById(pair[1]);
     if (el) el.classList.toggle('chip-on', bulkSmsScope === pair[0]);
   });
   const classRow = document.getElementById('bulk-sms-class-row');
   if (classRow) classRow.style.display = bulkSmsScope === 'class' ? '' : 'none';
+  const whoRow = document.getElementById('bulk-sms-who-row');
+  if (whoRow) whoRow.style.display = bulkSmsScope === 'class' ? '' : 'none';
+  [['student', 'bulk-sms-who-student'], ['parent', 'bulk-sms-who-parent'], ['both', 'bulk-sms-who-both']].forEach(function (pair) {
+    const el = document.getElementById(pair[1]);
+    if (el) el.classList.toggle('chip-on', bulkSmsWho === pair[0]);
+  });
 
   const pool = bulkSmsPool();
   const listEl = document.getElementById('bulk-sms-list');
@@ -22456,7 +22563,7 @@ function renderBulkSms() {
     listEl.innerHTML = pool.length ? pool.map(function (p) {
       const info = splitPhoneText(p.phone);
       const key = escapeHtml(p.key);
-      return '<label class="bulk-row bsms-row' + (info.digits ? '' : ' off') + '">' +
+      return '<label class="bulk-row bsms-row' + (p.kind === 'parent' ? ' bsms-parent' : '') + (info.digits ? '' : ' off') + '">' +
         '<input type="checkbox" class="check" data-bulk-sms-key="' + key + '"' + (bulkSmsPicked[p.key] ? ' checked' : '') + (info.digits ? '' : ' disabled') +
           ' onchange="toggleBulkSmsPick(\'' + key + '\', this.checked)" />' +
         '<span class="bulk-name">' + escapeHtml(p.name) + '</span>' +
@@ -22467,9 +22574,29 @@ function renderBulkSms() {
   }
 
   const nums = bulkSmsNumbers();
-  const missing = pool.filter(function (p) { return !splitPhoneText(p.phone).digits; }).length;
+  const want = bulkSmsWants();
+  const missOf = function (kind) {
+    return pool.filter(function (p) { return p.kind === kind && !splitPhoneText(p.phone).digits; }).length;
+  };
+  /* 고른 사람 가운데 번호가 같은 사람(형제·자매의 같은 보호자 번호 등)은 한 번만 들어간다 */
+  const pickedRows = pool.filter(function (p) { return bulkSmsPicked[p.key] && splitPhoneText(p.phone).digits; }).length;
+  const merged = pickedRows - nums.length;
+  const parts = [(bulkSmsScope === 'parents' ? '학부모 번호 있는 ' : '전화번호 있는 ') + nums.length + '명'];
+  if (bulkSmsScope === 'teachers') {
+    const miss = missOf('teacher');
+    if (miss) parts.push('번호 없음 ' + miss + '명');
+  }
+  if (want.student) {
+    const miss = missOf('student');
+    if (miss) parts.push('번호 없음 ' + miss + '명');
+  }
+  if (want.parent) {
+    const miss = missOf('parent');
+    if (miss) parts.push('보호자 번호 없음 ' + miss + '명');
+  }
+  if (merged > 0) parts.push('같은 번호 ' + merged + '명 합침');
   const countEl = document.getElementById('bulk-sms-count');
-  if (countEl) countEl.textContent = '전화번호 있는 ' + nums.length + '명' + (missing ? ' · 번호 없음 ' + missing + '명' : '');
+  if (countEl) countEl.textContent = parts.join(' · ');
   const allEl = document.getElementById('bulk-sms-all');
   if (allEl) {
     allEl.checked = pool.length > 0 && pool.every(function (p) { return !splitPhoneText(p.phone).digits || bulkSmsPicked[p.key]; });
@@ -22496,7 +22623,8 @@ function onBulkSmsOpenClick(event) {
   const body = bulkSmsMessage();
   if (!nums.length) {
     if (event && event.preventDefault) event.preventDefault();
-    showToast('문자를 보낼 번호가 없습니다. [교사 관리]·[개인신상]에서 번호를 먼저 넣어 주세요.', 'warning');
+    if (bulkSmsWants().parent) showToast('학부모 번호가 없습니다. [👤 개인신상]에서 보호자 연락처를 먼저 넣어 주세요.', 'warning');
+    else showToast('문자를 보낼 번호가 없습니다. [교사 관리]·[개인신상]에서 번호를 먼저 넣어 주세요.', 'warning');
     return;
   }
   if (!body) {
@@ -22651,13 +22779,12 @@ let yearPlanYear = '';
 let yearPlanSeq = 0;
 
 function yearPlanYears() {
-  const years = {};
+  /* 1년 행사 계획도 다른 화면과 같은 연도 목록(2025~2030년 + 행사가 있는 해)을 쓴다 */
+  const years = yearChoiceBase();
   (appState.events || []).forEach(function (e) {
     const y = String(e.date || '').slice(0, 4);
     if (/^\d{4}$/.test(y)) years[y] = 1;
   });
-  const now = new Date().getFullYear();
-  [now, now + 1, now + 2].forEach(function (y) { years[String(y)] = 1; });
   return Object.keys(years).sort();
 }
 
