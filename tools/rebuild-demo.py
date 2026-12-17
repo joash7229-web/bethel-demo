@@ -152,9 +152,9 @@ URL_MAP = [
 
 BANNER = (
     '<div id="demo-top-banner" role="note" style="background:#fff4cf;color:#6b4a00;'
-    'font-size:12.5px;font-weight:700;text-align:center;padding:7px 10px;line-height:1.35;'
-    'border-bottom:1px solid #efdca0">🧪 <b>체험·테스트판</b> · 실제 고등부 자료와 분리되어 있습니다 · '
-    '체험용 비밀번호 <b>' + DEMO_PIN + '</b></div>\n'
+    'font-size:12.5px;font-weight:700;text-align:center;padding:7px 10px;line-height:1.4;'
+    'border-bottom:1px solid #efdca0;word-break:keep-all">🧪 <b>체험·테스트판</b> · 실제 고등부 자료와 분리 · '
+    '비밀번호 <b>' + DEMO_PIN + '</b></div>\n'
 )
 
 DEMO_INITIAL_DATA = """function createInitialClasses() {
