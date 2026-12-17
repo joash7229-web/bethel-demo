@@ -169,19 +169,19 @@ DEMO_INITIAL_DATA = """function createInitialClasses() {
 function createInitialStudents() {
   /* 🧪 체험판 : 가상의 예시 학생 12명 — 실제 고등부 학생 이름·번호는 하나도 들어 있지 않다 */
   const groups = [
-    { grade: '3학년', team: '1반', gender: '여', list: [['윤가온', 1], ['문채원', 3]] },
-    { grade: '3학년', team: '1반', gender: '남', list: [['배도윤', 2], ['서한별', 4]] },
-    { grade: '2학년', team: '1반', gender: '여', list: [['김하늘', 5], ['박서연', 7]] },
-    { grade: '2학년', team: '1반', gender: '남', list: [['이준서', 6], ['정민준', 8]] },
-    { grade: '1학년', team: '1반', gender: '여', list: [['최지우', 9], ['한예린', 10], ['임수아', 12]] },
-    { grade: '1학년', team: '1반', gender: '남', list: [['송도현', 11]] }
+    { grade: '3학년', team: '1반', gender: '여', list: [['윤가온', 1, 'A'], ['문채원', 3, 'C']] },
+    { grade: '3학년', team: '1반', gender: '남', list: [['배도윤', 2, 'B'], ['서한별', 4, 'A']] },
+    { grade: '2학년', team: '1반', gender: '여', list: [['김하늘', 5, 'B'], ['박서연', 7, 'A']] },
+    { grade: '2학년', team: '1반', gender: '남', list: [['이준서', 6, 'C'], ['정민준', 8, 'B']] },
+    { grade: '1학년', team: '1반', gender: '여', list: [['최지우', 9, 'A'], ['한예린', 10, 'B'], ['임수아', 12, 'C']] },
+    { grade: '1학년', team: '1반', gender: '남', list: [['송도현', 11, 'B']] }
   ];
   const students = [];
   groups.forEach(function (group) {
     group.list.forEach(function (row) {
       students.push({
         id: 'stu_' + ('000' + row[1]).slice(-3),
-        name: row[0], grade: group.grade, team: group.team, gender: group.gender, level: '예시',
+        name: row[0], grade: group.grade, team: group.team, gender: group.gender, level: row[2],
         birth: row[1] === 3 ? '2009-12-20' : (row[1] === 8 ? '2010-12-24' : ''),
         phone: '010-0000-' + ('000' + row[1]).slice(-4), parentPhone: '', school: '', address: '',
         memo: '체험판 예시 학생'

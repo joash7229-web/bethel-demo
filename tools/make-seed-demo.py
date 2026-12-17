@@ -55,7 +55,7 @@ def build():
                 "grade": grade,
                 "team": team,
                 "gender": gender,
-                "level": "예시",
+                "level": ["A", "B", "C"][(idx - 1) % 3],
                 "birth": BIRTHS.get(idx, ""),
                 "phone": "010-0000-%04d" % idx,
                 "parentPhone": "",
