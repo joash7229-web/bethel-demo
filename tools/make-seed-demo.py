@@ -107,6 +107,8 @@ def build():
     }]
 
     return {
+        "deptName": "벧엘교회 부서 체험판",
+        "hiddenTabs": [],
         "classes": CLASSES,
         "students": students,
         "attendance": {},

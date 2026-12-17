@@ -73,6 +73,8 @@ LOAD_SAVED_NEW = """          deletedEvents: deletedEvents,
 
 FRESH_OLD = """  const freshDeleted = readDeletedEventsKey();
   appState = {
+    deptName: DEFAULT_DEPT_NAME,
+    hiddenTabs: [],
     classes: createInitialClasses(),
     students: createInitialStudents(),
     attendance: {},
