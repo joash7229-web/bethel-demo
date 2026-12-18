@@ -93,7 +93,7 @@ def main():
     print('실제 자료 지문(전) :', real_before[:16], '· 체험판 저장 자리(전):', '있음' if demo_before else '비어 있음')
 
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(args=["--disable-dev-shm-usage"])
         # ---------- 창 A : 처음 들어온 부장님 ----------
         ctx_a = browser.new_context(viewport={'width': 390, 'height': 844}, locale='ko-KR')
         page_a = ctx_a.new_page()
