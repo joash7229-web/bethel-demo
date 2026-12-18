@@ -86,6 +86,7 @@ FRESH_OLD = """  const freshDeleted = readDeletedEventsKey();
     teacherVisitations: [],
     events: filterByTombstones(createInitialEvents(), freshDeleted),
     announcements: createInitialAnnouncements(),
+    notice: null,
     teachers: [],
     teacherAttendance: {},
     meetings: [],
@@ -139,6 +140,7 @@ KEY_MAP = [
     ("bethel_admin_mode", "bethel_demo_admin_mode"),
     ("bethel_simple_mode", "bethel_demo_simple_mode"),
     ("bethel_weekly_alert_collapsed", "bethel_demo_weekly_alert_collapsed"),
+    ("bethel_dismissed_notice_v1", "bethel_demo_dismissed_notice_v1"),
 ]
 
 # 저장 자리(서버 경로)
