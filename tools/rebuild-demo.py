@@ -103,6 +103,8 @@ FRESH_OLD = """  const freshDeleted = readDeletedEventsKey();
     budgetPlans: {},
     carryovers: {},
     reportNotes: {},
+    polls: [],
+    tabOrder: TAB_ORDER_DEFAULT.slice(),
     deletedEvents: freshDeleted,
     lastTeacherName: '',
     security: normalizeSecurity(null)
@@ -138,6 +140,8 @@ KEY_MAP = [
     ("bethel_profile_cards_applied_v1", "bethel_demo_profile_cards_applied_v1"),
     ("bethel_rsvp_local_v1", "bethel_demo_rsvp_local_v1"),
     ("bethel_rsvp_last_v1", "bethel_demo_rsvp_last_v1"),
+    ("bethel_poll_voter_v1", "bethel_demo_poll_voter_v1"),
+    ("bethel_poll_last_v1", "bethel_demo_poll_last_v1"),
     ("bethel_my_teacher_id", "bethel_demo_my_teacher_id"),
     ("bethel_my_teacher_device", "bethel_demo_my_teacher_device"),
     ("bethel_undo_stack_v1", "bethel_demo_undo_stack_v1"),
@@ -153,6 +157,8 @@ KEY_MAP = [
 # 저장 자리(서버 경로)
 PATH_MAP = [
     ("/bethel_rsvp_meta/", "/bethel_demo_rsvp_meta/"),
+    ("/bethel_polls_meta/", "/bethel_demo_polls_meta/"),
+    ("/bethel_polls/", "/bethel_demo_polls/"),
     ("/bethel_profile_cards", "/bethel_demo_profile_cards"),
     ("/bethel_rsvp/", "/bethel_demo_rsvp/"),
     ("/bethel_state", "/bethel_demo_state"),
@@ -163,6 +169,8 @@ URL_MAP = [
      "https://joash7229-web.github.io/bethel-demo/card.html"),
     ("https://joash7229-web.github.io/bethel-highschool/rsvp.html",
      "https://joash7229-web.github.io/bethel-demo/rsvp.html"),
+    ("https://joash7229-web.github.io/bethel-highschool/vote.html",
+     "https://joash7229-web.github.io/bethel-demo/vote.html"),
 ]
 
 BANNER = (
@@ -493,9 +501,10 @@ def main():
         f.write(html)
     print("index.html 생성 완료 (%d bytes)" % len(html))
 
-    # 8) rsvp.html · card.html
+    # 8) rsvp.html · card.html · vote.html
     demoify_subpage(os.path.join(HERE, "rsvp-src.html"), os.path.join(SITE, "rsvp.html"))
     demoify_subpage(os.path.join(HERE, "card-src.html"), os.path.join(SITE, "card.html"))
+    demoify_subpage(os.path.join(HERE, "vote-src.html"), os.path.join(SITE, "vote.html"))
 
     # 9) 예시 자료 굽기 + 실제 자료 검사
     subprocess.run([sys.executable, os.path.join(HERE, "bake-seed.py")], check=True)
