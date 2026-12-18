@@ -46,6 +46,10 @@ DEMO_NAME = "벧엘교회 부서 체험판"
 REAL_NAME = "벧엘교회 고등부"
 DEMO_PIN = "1004"
 
+# 🔐 새 기기 승인제 기본값 — 고등부는 켜짐(true), 체험판은 끔(false)
+DEVICE_DEFAULT_OLD = "const DEVICE_APPROVAL_REQUIRED_DEFAULT = true;"
+DEVICE_DEFAULT_NEW = "const DEVICE_APPROVAL_REQUIRED_DEFAULT = false;"
+
 NOINDEX = ('<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />\n'
            '<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />\n')
 
@@ -141,6 +145,9 @@ KEY_MAP = [
     ("bethel_simple_mode", "bethel_demo_simple_mode"),
     ("bethel_weekly_alert_collapsed", "bethel_demo_weekly_alert_collapsed"),
     ("bethel_dismissed_notice_v1", "bethel_demo_dismissed_notice_v1"),
+    # 🔐 새 기기 승인제 — 체험판은 이 화면이 뜨지 않게 기본값을 끄고, 열쇠 이름도 나눈다
+    ("bethel_device_id_v1", "bethel_demo_device_id_v1"),
+    ("bethel_device_ok_v1", "bethel_demo_device_ok_v1"),
 ]
 
 # 저장 자리(서버 경로)
@@ -318,6 +325,9 @@ def lock_screen(html):
 
 def demoify(html):
     """미니앱 원본 → 체험판으로 바꾸는 부분(웹 주소판 만들기 다음에 적용)."""
+    # 🔐 새 기기 승인제 — 체험판은 누구나 바로 눌러 볼 수 있게 기본값을 "끔"으로 굽는다
+    html = replace_once(html, DEVICE_DEFAULT_OLD, DEVICE_DEFAULT_NEW, "새 기기 승인제 기본값 자리")
+
     # 0) 당번표 기본값
     html = replace_once(html, DUTY_DEFAULTS_OLD, DUTY_DEFAULTS_NEW, "당번표 기본값 자리")
 
