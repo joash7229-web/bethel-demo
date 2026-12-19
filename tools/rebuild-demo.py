@@ -48,6 +48,11 @@ DEMO_PIN = "1004"
 
 # 🔐 새 기기 승인제 기본값 — 고등부는 켜짐(true), 체험판은 끔(false)
 DEVICE_DEFAULT_OLD = "const DEVICE_APPROVAL_REQUIRED_DEFAULT = true;"
+# 📸 인스타 기본 계정 — 고등부는 실제 계정, 체험판은 비워 둔다
+INSTA_DEFAULT_OLD = "const DEFAULT_INSTA_PROFILE = '@bethel_youthz';      /* 실제 고등부 인스타 계정 (2026-12-19) */"
+INSTA_DEFAULT_NEW = "const DEFAULT_INSTA_PROFILE = '';      /* 체험판 : 인스타 계정 없음 */"
+CAFE_DEFAULT_OLD = "const DEFAULT_CAFE_URL = 'https://m.cafe.naver.com/bedelyouth.cafe';   /* 흥국 님이 보내 주신 실제 고등부 네이버 카페 (2026-12-19) */"
+CAFE_DEFAULT_NEW = "const DEFAULT_CAFE_URL = '';   /* 체험판 : 카페 주소 없음 */"
 DEVICE_DEFAULT_NEW = "const DEVICE_APPROVAL_REQUIRED_DEFAULT = false;"
 
 NOINDEX = ('<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />\n'
@@ -61,7 +66,14 @@ MARK_CONST_ANCHOR = "const DELETED_EVENTS_KEY = 'attendance_deleted_events_v1';"
 MARK_CONST_ADD = ("\n/* 🧪 체험판 : 이 폰에서 예시 자료를 기본값으로 한 번 채웠는지 적어 두는 칸 */\n"
                   "const SEED_MARK_KEY = 'bethel_demo_seed_applied_v1';")
 
-LOAD_SAVED_OLD = """          deletedEvents: deletedEvents,
+LOAD_SAVED_OLD = """          polls: normalizePolls(parsed.polls),
+          pastorComments: normalizePastorComments(parsed.pastorComments),
+          tabOrder: normalizeTabOrder(parsed.tabOrder),
+          mediaGallery: normalizeMediaGallery(parsed.mediaGallery),
+          instaProfile: normalizeInstaProfile(parsed.instaProfile),
+          cafeUrl: normalizeCafeUrl(parsed.cafeUrl),
+          prayerRequests: normalizePrayerRequests(parsed.prayerRequests),
+          deletedEvents: deletedEvents,
           lastTeacherName: parsed.lastTeacherName || '',
           security: normalizeSecurity(parsed.security)
         };
@@ -69,7 +81,14 @@ LOAD_SAVED_OLD = """          deletedEvents: deletedEvents,
         return;
       }
     } catch (e) { /* 저장값이 깨졌으면 기본값으로 시작 */ }"""
-LOAD_SAVED_NEW = """          deletedEvents: deletedEvents,
+LOAD_SAVED_NEW = """          polls: normalizePolls(parsed.polls),
+          pastorComments: normalizePastorComments(parsed.pastorComments),
+          tabOrder: normalizeTabOrder(parsed.tabOrder),
+          mediaGallery: normalizeMediaGallery(parsed.mediaGallery),
+          instaProfile: normalizeInstaProfile(parsed.instaProfile),
+          cafeUrl: normalizeCafeUrl(parsed.cafeUrl),
+          prayerRequests: normalizePrayerRequests(parsed.prayerRequests),
+          deletedEvents: deletedEvents,
           lastTeacherName: parsed.lastTeacherName || '',
           security: normalizeSecurity(parsed.security)
         };
@@ -106,6 +125,10 @@ FRESH_OLD = """  const freshDeleted = readDeletedEventsKey();
     polls: [],
     pastorComments: [],
     tabOrder: TAB_ORDER_DEFAULT.slice(),
+    mediaGallery: [],
+    instaProfile: '',
+    cafeUrl: '',
+    prayerRequests: [],
     deletedEvents: freshDeleted,
     lastTeacherName: '',
     security: normalizeSecurity(null)
@@ -339,6 +362,10 @@ def demoify(html):
 
     # 0) 당번표 기본값
     html = replace_once(html, DUTY_DEFAULTS_OLD, DUTY_DEFAULTS_NEW, "당번표 기본값 자리")
+    # 0-b) 인스타 기본 계정 (체험판은 비워 둔다)
+    html = replace_once(html, INSTA_DEFAULT_OLD, INSTA_DEFAULT_NEW, "인스타 기본 계정 자리")
+    # 0-c) 네이버 카페 기본 주소 (체험판은 비워 둔다)
+    html = replace_once(html, CAFE_DEFAULT_OLD, CAFE_DEFAULT_NEW, "카페 기본 주소 자리")
 
     # 1) 이름 표시
     html = html.replace(REAL_NAME, DEMO_NAME)
